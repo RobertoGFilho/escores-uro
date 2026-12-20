@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1d3a5f"/>
+<path d="M330 190 C330 100 245 72 184 98 C116 126 103 220 114 288 C126 366 186 420 258 416 C326 412 346 353 333 318 C320 290 289 281 291 257 C293 233 330 222 330 190Z" fill="#cce3fd"/>
+<rect x="160" y="300" width="30" height="60" rx="8" fill="#2e9e5b"/><rect x="205" y="260" width="30" height="100" rx="8" fill="#ef7d1a"/><rect x="250" y="210" width="30" height="150" rx="8" fill="#d93b3b"/></svg>

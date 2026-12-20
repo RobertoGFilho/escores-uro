@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escores em Urologia</title>
+<meta name="claude:search" content="Aplicativo de bolso com calculadoras de escores e classificações de urologia, organizado por áreas com faixas coloridas e barra de busca. O usuário marca os critérios e vê na hora a pontuação, a classificação com cor de risco e as fontes (EAU, AUA). Cada escore traz um resumo de como e quando usar. Inclui IPSS, cough test, standing cough test (MSIGS), função renal, IIEF, PI-RADS, Bosniak, R.E.N.A.L., EORTC, S.T.O.N.E., AAST, Clavien-Dindo, Charlson e outros, com figuras para critérios visuais. Lembra uma calculadora médica tipo MDCalc.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Escores Uro">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d3a5f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111418);--ink:light-dark(#14202b,#e8edf2);--mut:light-dark(#566472,#9aa7b4);--line:light-dark(#dfe4ea,#2a3139);
+--card:light-dark(#f3f6f9,#1a1f25);--acc:light-dark(#1d3a5f,#8fb8e8);--accbg:light-dark(#1d3a5f,#20354f);--cy:light-dark(#eaf3fb,#2a3644);
+--l0:#2e9e5b;--l1:#d9a800;--l2:#ef7d1a;--l3:#d93b3b;--l4:#8e1b2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.pad{padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
+header{background:var(--accbg);color:#fff;padding-block:calc(28px + env(safe-area-inset-top,0px)) 22px}
+header h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0 0 18px;color:#d5e2f1}
+.sbox{position:relative;max-width:720px}
+#q{width:100%;font:inherit;font-size:18px;padding:14px 16px 14px 46px;border-radius:12px;border:0;background:#fff;color:#14202b;min-height:52px}
+#q:focus-visible{outline:3px solid #ffcc4d;outline-offset:2px}
+.sbox svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:20px;height:20px;stroke:#566472}
+.areas{display:flex;gap:8px;overflow-x:auto;padding-block:14px 4px;scrollbar-width:thin}
+.areas a{flex:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#14202b;text-decoration:none;min-height:36px;display:flex;align-items:center}
+.bd{margin:0;padding:12px max(16px,4vw);font-size:clamp(17px,2.4vw,21px);font-weight:800;letter-spacing:0;color:#14202b}
+.fvb{background:#ffe7a3}
+.ar{margin-bottom:8px}
+.sub{margin:18px max(16px,4vw) 8px;font-size:15px;font-weight:800;color:var(--ink);border-left:10px solid var(--c);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;padding:14px max(16px,4vw) 10px;max-width:1400px}
+.sc{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);min-height:44px;border:1px solid transparent}
+.sc:hover,.sc:focus-visible{border-color:var(--acc);outline:none}
+.sc .nm{font-weight:700;font-size:17px;padding-right:20px}.sc .ds{color:var(--mut);font-size:14px}
+.sc .fv{position:absolute;right:12px;top:12px;color:#d9a800}
+.empty{padding:24px max(16px,4vw);color:var(--mut)}
+footer{padding:24px max(16px,4vw) 90px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+/* tela do escore */
+.vw{padding:0 max(16px,4vw) 100px;max-width:1240px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:12px}
+.bk{font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.star,.ghost,.cp{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.star[aria-pressed=true]{background:#ffe7a3;color:#14202b;border-color:#e3c35d}
+.vw h1{font-size:clamp(28px,4.6vw,42px);line-height:1.05;margin:4px 0 6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.cols{display:grid;gap:24px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.rs{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}.mini{display:none!important}}
+.gd{background:light-dark(#eef4fb,#18222e);border-radius:12px;padding:4px 16px 12px;margin:0 0 20px}
+.gd summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.gd dl{margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.gd dt{font-weight:700;font-size:15px}.gd dd{margin:2px 0 0;font-size:15px}
+.intro{background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+form{display:grid;gap:14px}
+.fq{border:0;margin:0;padding:0}
+.fq legend{font-weight:600;margin-bottom:8px;padding:0}
+.hint{margin:-4px 0 8px;color:var(--mut);font-size:14px}
+.ch{display:grid;gap:6px}
+.ch.sh{display:flex;flex-wrap:wrap}
+.ch button{font:inherit;text-align:left;min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ch.sh button{min-width:44px;justify-content:center;text-align:center}
+.ch button i{font-style:normal;color:var(--mut);font-size:14px;flex:none}
+.ch button[aria-checked=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.ch button[aria-checked=true] i{color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.fh{margin:8px 0 -4px;font-size:15px;color:var(--mut)}
+.fn{display:grid;gap:6px;font-weight:600}
+.fn .in{display:flex;align-items:center;gap:8px}
+.fn input{font:inherit;font-size:16px;width:100%;max-width:200px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.fn em{font-style:normal;color:var(--mut);font-weight:400}
+.fc{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.fc input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--acc)}
+.fc:has(input:checked){background:var(--card);border-color:var(--acc)}
+.ghost{margin-top:18px}
+/* resultado */
+.res{border-radius:14px;padding:18px;background:var(--card);border:2px solid var(--line)}
+.res .sc0{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:22px;color:var(--mut)}
+.res .big{font-size:52px;font-weight:800;line-height:1;color:var(--ink)}
+.res .lb{font-size:20px;font-weight:700;margin:8px 0 0}
+.res.ok,.res.mild,.res.mod,.res.high,.res.crit{border-color:transparent;color:#fff}
+.res.ok{background:var(--l0)}.res.mild{background:var(--l1);color:#14202b}.res.mod{background:var(--l2);color:#14202b}.res.high{background:var(--l3)}.res.crit{background:var(--l4)}
+.res.ok .big,.res.high .big,.res.crit .big,.res.ok .sc0,.res.high .sc0,.res.crit .sc0{color:#fff}
+.res.mild .big,.res.mod .big,.res.mild .sc0,.res.mod .sc0{color:#14202b}
+.res dl{margin:14px 0 0;display:grid;gap:8px}
+.res dl div{background:rgb(255 255 255/.18);border-radius:8px;padding:8px 10px}
+.res dt{font-size:14px;opacity:.9}.res dd{margin:0;font-weight:600}
+.res .cp{margin-top:14px;background:rgb(255 255 255/.9);color:#14202b;border:0}
+.bt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.bt th{text-align:left;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.bt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.bt td:first-child{white-space:nowrap}
+.bt tr.on td{background:var(--card);font-weight:700}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.l0{background:var(--l0)}.l1{background:var(--l1)}.l2{background:var(--l2)}.l3{background:var(--l3)}.l4{background:var(--l4)}
+.box{margin-top:16px;border-left:5px solid #e3a008;background:light-dark(#fff7e0,#2b2614);padding:10px 14px;border-radius:0 10px 10px 0}
+.box p{margin:4px 0 0}
+.src{margin-top:16px;font-size:14px;color:var(--mut)}.src ul{margin:6px 0 0;padding-left:18px}.src li{margin-bottom:4px}
+figure{margin:0 0 16px;background:var(--card);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;max-height:280px;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.sv-t{font:700 14px Figtree,sans-serif;fill:currentColor}.sv-s{font:500 12px Figtree,sans-serif;fill:currentColor}
+figure svg .sv-s{fill:currentColor}
+.ehs,.bos{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}
+.sct{display:grid;gap:6px}
+.sr{display:grid;grid-template-columns:28px minmax(0,150px) minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border-radius:8px;padding:4px 10px}
+.sr b{font-size:22px}.sr svg{max-height:60px}.sr span{font-size:14px}
+.sr em{font-style:normal;font-size:13px;font-weight:700;padding:3px 8px;border-radius:999px;color:#fff}.sr .sl{background:var(--l0)}.sr .au{background:var(--l3)}
+@media(max-width:480px){.sr{grid-template-columns:24px minmax(0,1fr) auto}.sr b,.sr svg,.sr em{grid-row:1}.sr em{grid-column:3}.sr span{grid-row:2;grid-column:2/4}}
+.pq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);margin-bottom:10px}
+.pq div{border:1px solid var(--line);padding:8px;text-align:center;background:var(--bg)}
+.pq b{display:block;font-size:22px}.pq span{font-size:13px;color:var(--mut)}
+.mini{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:12px max(16px,4vw) calc(12px + env(safe-area-inset-bottom,0px));background:var(--accbg);color:#fff;font-weight:600;z-index:5}
+.mini b{font-size:22px}.mini span{flex:1;font-size:15px}.mini button{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid currentColor;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+.mini.ok{background:var(--l0)}.mini.mild{background:var(--l1);color:#14202b}.mini.mod{background:var(--l2);color:#14202b}.mini.high{background:var(--l3)}.mini.crit{background:var(--l4)}
+[hidden]{display:none!important}
+@media(max-width:600px){.bt{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="home">
+  <header class="pad">
+    <h1>Escores em Urologia</h1>
+    <p id="count">Escores e classificações do dia a dia</p>
+    <div class="sbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <input id="q" type="search" placeholder="Buscar: IPSS, Bosniak, Fournier, trauma renal…" aria-label="Buscar escore" autocomplete="off">
+    </div>
+    <nav class="areas" aria-label="Áreas">
+      <a href="#" data-a="hpb" style="background:#cce3fd">HPB e LUTS</a>
+      <a href="#" data-a="urogin" style="background:#fbd6e5">Uroginecologia</a>
+      <a href="#" data-a="andro" style="background:#bfeee5">Andrologia</a>
+      <a href="#" data-a="onco" style="background:#e4deff">Uro-oncologia</a>
+      <a href="#" data-a="lit" style="background:#f9dca4">Litíase</a>
+      <a href="#" data-a="inf" style="background:#f9bebe">Infecções</a>
+      <a href="#" data-a="trauma" style="background:#f7d9ca">Trauma</a>
+      <a href="#" data-a="periop" style="background:#e0e0e0">Perioperatório</a>
+    </nav>
+  </header>
+  <main id="list"></main>
+  <footer>Ferramenta de apoio à decisão: confira sempre a diretriz vigente. Fontes preferenciais: SBU, EAU e AUA. Favoritos e respostas ficam salvos só neste aparelho. Última atualização: <span id="upd"></span>.</footer>
+</div>
+<main id="view" hidden></main>
+<script src="scores.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && !/claude|anthropic|usercontent/.test(location.hostname)) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { } }
+document.querySelectorAll('.areas a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById('area-' + a.dataset.a)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
+</script>
+</body>
+</html>
