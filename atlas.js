@@ -1,5 +1,5 @@
 /* Atlas de cistoscopia e ultrassonografia — dados.
-   Cada achado: {id, tipo: 'cisto'|'us', name, area, svg, rec (como reconhecer), dif (diferenciais), cond (conduta), laudo, src:[[texto,url?]], foto?: {src, legenda, autor, caso, rid} (Radiopaedia, CC BY-NC-SA 3.0: crédito ao autor + Radiopaedia.org + link do caso e da licença)}
+   Cada achado: {id, tipo: 'cisto'|'us', name, area, svg, rec (como reconhecer), dif (diferenciais), cond (conduta), laudo, src:[[texto,url?]], foto?: {src, legenda, autor, caso, rid} (Radiopaedia: autor, caso, rid, CC BY-NC-SA 3.0) ou {src, legenda, schon: nº da foto} (Digital Atlas of Cystoscopy, Jan Schönebeck: uso livre citando o autor)}
    As figuras são esquemas originais. Fotos reais só de licença aberta, com crédito, ou do próprio Roberto (sem dados do paciente). */
 (function (G) {
   const rp = q => 'https://radiopaedia.org/search?q=' + encodeURIComponent(q);
@@ -14,7 +14,7 @@
 
   const A = [
     /* ---------------- CISTOSCOPIA ---------------- */
-    { id: 'c-normal', tipo: 'cisto', name: 'Bexiga normal: trígono e meatos', area: 'Referência',
+    { id: 'c-normal', tipo: 'cisto', foto: { src: 'img/c-normal.jpg', legenda: 'Mucosa vesical normal, com vasos finos e ramificados bem visíveis.', schon: '538' }, name: 'Bexiga normal: trígono e meatos', area: 'Referência',
       svg: cy(vessels + '<path d="M50 150 Q120 128 190 150" stroke="#e9a79b" stroke-width="16" fill="none"/><path d="M62 148 l14 -6 M164 142 l14 6" stroke="#5a1f19" stroke-width="5" stroke-linecap="round"/>', lb(120, 205, 'barra interureteral', 'middle') + lb(30, 128, 'meato D') + lb(170, 128, 'meato E')),
       rec: 'Mucosa lisa, rosada e brilhante, com vasos finos visíveis. O trígono é mais avermelhado; a barra interureteral une os dois meatos, que têm forma de fenda e ejetam urina clara de forma intermitente.',
       dif: 'Mucosa normal pode parecer avermelhada com hiperdistensão ou após sondagem; não confundir com CIS.',
@@ -22,7 +22,7 @@
       laudo: ['Uretra anterior e posterior de calibre e aspecto normais.', 'Colo vesical sem sinais de obstrução.', 'Bexiga de capacidade preservada, com mucosa de aspecto habitual em todas as paredes.', 'Ausência de lesões vegetantes, cálculos ou divertículos.', 'Meatos ureterais tópicos, com ejaculação de urina clara bilateralmente.'],
       src: [['EAU Guidelines: Non-muscle-invasive bladder cancer (técnica de cistoscopia)', 'https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer']] },
 
-    { id: 'c-trabeculada', tipo: 'cisto', name: 'Bexiga trabeculada com celas', area: 'HPB e LUTS',
+    { id: 'c-trabeculada', tipo: 'cisto', foto: { src: 'img/c-trabeculada.jpg', legenda: 'Trabeculação: colunas musculares cruzadas com celas entre elas.', schon: '639' }, name: 'Bexiga trabeculada com celas', area: 'HPB e LUTS',
       svg: cy('<path d="M20 70 Q120 110 220 60 M10 130 Q120 160 230 120 M30 190 Q120 200 210 180 M60 20 Q90 120 70 230 M130 15 Q150 120 125 235 M190 30 Q170 120 200 210" stroke="#f3d2c8" stroke-width="12" fill="none" stroke-linecap="round"/>' + [[85, 95], [150, 90], [95, 160], [165, 155], [120, 125]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="12" ry="9" fill="#6e2a22"/>`).join(''), lb(120, 22, 'colunas', 'middle') + lb(120, 228, 'celas entre as colunas', 'middle')),
       rec: 'Feixes musculares em relevo (colunas) que se cruzam como uma rede, com depressões entre eles (celas). Celas profundas evoluem para pseudodivertículos.',
       dif: 'Divertículo verdadeiro (colo bem definido, cavidade maior). Bexiga neurogênica (trabeculação intensa, “bexiga em pinheiro” na cistografia).',
@@ -30,7 +30,7 @@
       laudo: ['Uretra e colo vesical: [descrever].', 'Bexiga com trabeculação [leve/moderada/acentuada] e celas difusas.', 'Ausência de lesões vegetantes ou cálculos.', 'Meatos ureterais tópicos, com ejaculação de urina clara bilateralmente.'],
       src: [['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts']] },
 
-    { id: 'c-papilifero', tipo: 'cisto', name: 'Tumor vesical papilífero', area: 'Uro-oncologia · Bexiga',
+    { id: 'c-papilifero', tipo: 'cisto', foto: { src: 'img/c-papilifero.jpg', legenda: 'Tumor papilífero (carcinoma urotelial de baixo grau, grau 1 na legenda original), com frondes finas.', schon: '072' }, name: 'Tumor vesical papilífero', area: 'Uro-oncologia · Bexiga',
       svg: cy(vessels + '<g>' + Array.from({ length: 16 }, (_, k) => { const a = k / 16 * Math.PI * 2, x = 120 + Math.cos(a) * 30, y = 118 + Math.sin(a) * 26; return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="14" ry="22" transform="rotate(${(a * 57.3 + 90).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})" fill="#f1d6cf" stroke="#c98a80"/><path d="M${x.toFixed(0)} ${(y - 12).toFixed(0)} v24" stroke="#c0392b" stroke-width="1.5"/>`; }).join('') + '</g><circle cx="120" cy="118" r="14" fill="#efcfc7"/>', lb(120, 205, 'frondes com eixo vascular', 'middle')),
       rec: 'Lesão exofítica com frondes finas, digitiformes, que flutuam com a irrigação (aspecto de “alga” ou couve-flor), cada uma com um vaso central. Em geral tem base estreita (pediculada).',
       dif: 'Cistite polipoide ou bolhosa (edema sem vasos centrais), papiloma invertido, endometriose vesical.',
@@ -38,7 +38,7 @@
       laudo: ['Lesão vegetante papilífera, de aspecto pediculado, com cerca de [x] cm.', 'Localização: parede [lateral direita], a [x] cm do meato ureteral ipsilateral.', 'Demais paredes sem lesões.', 'Meatos ureterais livres, com ejaculação de urina clara bilateralmente.'],
       src: [['EAU Guidelines: Non-muscle-invasive bladder cancer', 'https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer']] },
 
-    { id: 'c-solido', tipo: 'cisto', name: 'Tumor vesical sólido (séssil)', area: 'Uro-oncologia · Bexiga',
+    { id: 'c-solido', tipo: 'cisto', foto: { src: 'img/c-solido.jpg', legenda: 'Tumor sólido de alto grau (grau 3 na legenda original), de base larga, com área de necrose.', schon: '114' }, name: 'Tumor vesical sólido (séssil)', area: 'Uro-oncologia · Bexiga',
       svg: cy('<path d="M55 150 Q60 90 110 80 Q170 70 185 120 Q195 165 150 175 Q90 185 55 150Z" fill="#c9837a" stroke="#8a3c33" stroke-width="3"/><path d="M95 110 q15 -10 30 2 q-10 14 -30 -2Z M140 135 q12 -6 22 4 q-12 10 -22 -4Z" fill="#e8d27a"/><path d="M48 160 Q120 200 196 160" stroke="#e7b0a5" stroke-width="10" fill="none" opacity=".8"/>', lb(120, 60, 'base larga, superfície irregular', 'middle') + lb(120, 205, 'necrose e edema ao redor', 'middle')),
       rec: 'Massa de base larga, sem frondes, superfície irregular ou ulcerada, às vezes com necrose, fibrina ou calcificação; a mucosa ao redor fica edemaciada. Sugere doença músculo-invasiva.',
       dif: 'Cistite eosinofílica ou granulomatosa (pós-BCG), endometriose, invasão por tumor de órgão vizinho (próstata, colo, reto, colo uterino).',
@@ -46,7 +46,7 @@
       laudo: ['Lesão sólida séssil, de base larga, com cerca de [x] cm, na parede [posterior].', 'Superfície com áreas de necrose e edema bolhoso da mucosa adjacente.', 'Meatos ureterais [livres/encobertos pela lesão].', 'Demais paredes sem lesões.'],
       src: [['EAU Guidelines: Muscle-invasive and metastatic bladder cancer', 'https://uroweb.org/guidelines/muscle-invasive-and-metastatic-bladder-cancer']] },
 
-    { id: 'c-cis', tipo: 'cisto', name: 'Carcinoma in situ (CIS)', area: 'Uro-oncologia · Bexiga',
+    { id: 'c-cis', tipo: 'cisto', foto: { src: 'img/c-cis.jpg', legenda: 'Carcinoma in situ: área plana, avermelhada e aveludada.', schon: '146' }, name: 'Carcinoma in situ (CIS)', area: 'Uro-oncologia · Bexiga',
       svg: cy(vessels + '<path d="M60 100 Q80 70 125 78 Q175 85 178 120 Q182 160 140 165 Q95 172 70 150 Q50 130 60 100Z" fill="#d9493c" opacity=".75"/>' + Array.from({ length: 40 }, (_, k) => `<circle cx="${70 + (k * 37) % 100}" cy="${88 + (k * 23) % 70}" r="1.8" fill="#8f1d14"/>`).join(''), lb(120, 205, 'área plana, aveludada e eritematosa', 'middle')),
       rec: 'Área plana, avermelhada, aveludada e mal delimitada, às vezes multifocal. Pode passar despercebida na luz branca; a luz azul (fotodinâmica) ou o NBI aumentam a detecção.',
       dif: 'Cistite (bacteriana, actínica, pós-BCG), trauma de sondagem, mucosa normal hiperemiada.',
@@ -54,7 +54,7 @@
       laudo: ['Área plana, eritematosa e aveludada, com cerca de [x] cm, na parede [ ], suspeita de carcinoma in situ.', 'Demais paredes sem lesões vegetantes.', 'Realizadas biópsias a frio da área descrita [e biópsias aleatórias, se indicadas].'],
       src: [['EAU Guidelines: Non-muscle-invasive bladder cancer', 'https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer']] },
 
-    { id: 'c-calculo', tipo: 'cisto', name: 'Cálculo vesical', area: 'Litíase',
+    { id: 'c-calculo', tipo: 'cisto', foto: { src: 'img/c-calculo.jpg', legenda: 'Cálculo vesical irregular, amarelado.', schon: '248' }, name: 'Cálculo vesical', area: 'Litíase',
       svg: cy(vessels + '<ellipse cx="128" cy="152" rx="40" ry="14" fill="#7a3b33" opacity=".5"/><path d="M90 130 Q95 95 130 92 Q168 92 170 125 Q168 150 130 152 Q95 152 90 130Z" fill="#d9b25b" stroke="#8a6a24" stroke-width="3"/><path d="M110 110 l8 6 M140 105 l6 9 M125 130 l10 -4 M150 130 l6 6" stroke="#8a6a24" stroke-width="3"/>', lb(120, 205, 'móvel, na parede dependente', 'middle')),
       rec: 'Corpo amarelado a acastanhado, de superfície irregular ou lisa, que se move com a mudança de posição ou a irrigação, em geral no assoalho e trígono.',
       dif: 'Tumor calcificado ou incrustado (não se move, tem base), corpo estranho ou fio incrustado.',
@@ -62,7 +62,7 @@
       laudo: ['Cálculo vesical único, amarelado, com cerca de [x] cm, móvel no assoalho vesical.', 'Próstata [obstrutiva/não obstrutiva].', 'Restante da mucosa vesical sem lesões.'],
       src: [['EAU Guidelines: Urolithiasis (cálculos vesicais)', 'https://uroweb.org/guidelines/urolithiasis']] },
 
-    { id: 'c-diverticulo', tipo: 'cisto', name: 'Divertículo vesical', area: 'HPB e LUTS',
+    { id: 'c-diverticulo', tipo: 'cisto', foto: { src: 'img/c-diverticulo.jpg', legenda: 'Colo de divertículo vesical, liso e arredondado.', schon: '160' }, name: 'Divertículo vesical', area: 'HPB e LUTS',
       svg: cy(vessels + '<ellipse cx="135" cy="115" rx="40" ry="34" fill="#e9b1a6"/><ellipse cx="135" cy="115" rx="30" ry="25" fill="#2a0e0b"/><path d="M60 175 q20 -6 30 4" stroke="#5a1f19" stroke-width="5" stroke-linecap="round"/>', lb(135, 70, 'colo liso e arredondado', 'middle') + lb(70, 205, 'meato próximo (Hutch)', 'middle')),
       rec: 'Orifício arredondado, de bordas lisas, que leva a uma cavidade sem trabeculação, muitas vezes ao lado do meato ureteral (divertículo de Hutch).',
       dif: 'Cela de trabeculação (rasa, sem colo definido), ureterocele, meato ectópico.',
@@ -70,7 +70,7 @@
       laudo: ['Divertículo vesical de colo amplo, com cerca de [x] cm, na parede [lateral esquerda], justa-meatal.', 'Interior do divertículo com mucosa regular, sem lesões ou cálculos.', 'Restante da bexiga sem lesões.'],
       src: [['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts']] },
 
-    { id: 'c-cistite', tipo: 'cisto', name: 'Cistite e edema bolhoso', area: 'Infecções',
+    { id: 'c-cistite', tipo: 'cisto', foto: { src: 'img/c-cistite.jpg', legenda: 'Cistite inespecífica difusa: mucosa hiperemiada com petéquias.', schon: '512' }, name: 'Cistite e edema bolhoso', area: 'Infecções',
       svg: cy('<circle cx="120" cy="120" r="100" fill="#d95c4f" opacity=".55"/>' + [[80, 90], [100, 110], [130, 95], [150, 125], [115, 140], [90, 150], [160, 95], [140, 160]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="10" fill="#f4dcd5" stroke="#c98a80"/>`).join('') + Array.from({ length: 25 }, (_, k) => `<circle cx="${50 + (k * 53) % 140}" cy="${50 + (k * 31) % 140}" r="2.2" fill="#7d1810"/>`).join(''), lb(120, 205, 'hiperemia, petéquias e bolhas', 'middle')),
       rec: 'Mucosa difusamente hiperemiada, edemaciada, com petéquias e perda do padrão vascular. Na cistite bolhosa surgem vesículas translúcidas (comum com sonda de demora ou fístula).',
       dif: 'CIS (área localizada, aveludada), cistite actínica (telangiectasias), cistite pós-BCG, tumor com edema perilesional.',
@@ -78,7 +78,7 @@
       laudo: ['Mucosa vesical difusamente hiperemiada e edemaciada, com petéquias.', 'Edema bolhoso em [trígono/parede posterior], de aspecto inflamatório.', 'Ausência de lesões vegetantes.'],
       src: [['EAU Guidelines: Urological infections', 'https://uroweb.org/guidelines/urological-infections']] },
 
-    { id: 'c-hunner', tipo: 'cisto', name: 'Lesão de Hunner', area: 'Uroginecologia e disfunção miccional',
+    { id: 'c-hunner', tipo: 'cisto', foto: { src: 'img/c-hunner.jpg', legenda: 'Lesão de Hunner em fase cicatricial: vasos convergindo para cicatriz esbranquiçada.', schon: '472' }, name: 'Lesão de Hunner', area: 'Uroginecologia e disfunção miccional',
       svg: cy(vessels + '<circle cx="120" cy="115" r="42" fill="#d64a3d" opacity=".7"/>' + Array.from({ length: 12 }, (_, k) => { const a = k / 12 * Math.PI * 2; return `<path d="M${(120 + Math.cos(a) * 60).toFixed(0)} ${(115 + Math.sin(a) * 55).toFixed(0)} L${(120 + Math.cos(a) * 12).toFixed(0)} ${(115 + Math.sin(a) * 11).toFixed(0)}" stroke="#9e1f15" stroke-width="2.2"/>`; }).join('') + '<ellipse cx="120" cy="115" rx="12" ry="9" fill="#f5efe8"/>', lb(120, 205, 'vasos convergindo para cicatriz central', 'middle')),
       rec: 'Área avermelhada com vasos que convergem para uma cicatriz central esbranquiçada, às vezes com fibrina; fissura e sangra com a hidrodistensão.',
       dif: 'CIS (sempre biopsiar), cistite actínica, cistite tuberculosa.',
@@ -86,7 +86,7 @@
       laudo: ['Lesão eritematosa com cerca de [x] cm na parede [ ], com vasos convergentes para área cicatricial central esbranquiçada, compatível com lesão de Hunner.', 'Após hidrodistensão, fissuras com sangramento.', 'Capacidade vesical sob anestesia: [x] mL.'],
       src: [['EAU Guidelines: Chronic pelvic pain (síndrome da bexiga dolorosa)', 'https://uroweb.org/guidelines/chronic-pelvic-pain'], ['AUA Guideline: Interstitial cystitis/bladder pain syndrome (2022)', 'https://www.auanet.org/guidelines-and-quality/guidelines']] },
 
-    { id: 'c-prostata', tipo: 'cisto', name: 'Próstata obstrutiva (lobos laterais e mediano)', area: 'HPB e LUTS',
+    { id: 'c-prostata', tipo: 'cisto', foto: { src: 'img/c-prostata.jpg', legenda: 'Próstata aumentada com lobos laterais coaptantes e lobo mediano ("terceiro lobo").', schon: '351' }, name: 'Próstata obstrutiva (lobos laterais e mediano)', area: 'HPB e LUTS',
       svg: cy('<path d="M12 40 Q100 60 112 120 Q100 180 12 200Z" fill="#e8a99c" stroke="#b56a5d" stroke-width="2"/><path d="M228 40 Q140 60 128 120 Q140 180 228 200Z" fill="#e8a99c" stroke="#b56a5d" stroke-width="2"/><path d="M70 230 Q120 150 170 230Z" fill="#efb9ad" stroke="#b56a5d" stroke-width="2"/><path d="M112 60 L128 60 L126 150 L114 150Z" fill="#2a0e0b"/>', lb(40, 30, 'lobo lateral') + lb(200, 30, 'lobo lateral', 'end') + lb(120, 214, 'lobo mediano', 'middle')),
       rec: 'Lobos laterais que se encostam na linha média (“kissing lobes”), uretra prostática longa e lobo mediano elevando o colo vesical. Na bexiga, pode haver trabeculação associada.',
       dif: 'Contratura do colo vesical (anel fibrótico, próstata pequena), estenose de uretra, câncer de próstata invadindo a uretra.',

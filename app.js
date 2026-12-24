@@ -214,11 +214,12 @@
   const TIPOS = [['cisto', 'CISTOSCOPIA', '#e4deff'], ['us', 'ULTRASSONOGRAFIA', '#cce3fd']];
   const VID = 'https://youtube.com/playlist?list=PLI-D9J9rHqXnANVkkZv5rgWtPm-brSxqq';
   const VID_HTML = `<p class="vid">Para ver em vídeo: <a href="${VID}" target="_blank" rel="noopener">Atlas de fibroscopie, Urologie Lyon Sud (YouTube) ↗</a></p>`;
+  const credit = f => f.schon ? `Foto nº ${esc(f.schon)} do <i>Digital Atlas of Cystoscopy</i>, Dr. Jan Schönebeck (Astra Tech, 2007). Uso livre com citação do autor.` : `Caso cortesia de ${esc(f.autor)}, <a href="https://radiopaedia.org/" target="_blank" rel="noopener">Radiopaedia.org</a>, <a href="${esc(f.caso)}" target="_blank" rel="noopener">rID ${esc(f.rid)}</a>. Licença <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>.`;
   const acard = x => `<a class="sc ac" href="#atlas-${x.id}"><span class="th">${x.foto ? `<img src="${esc(x.foto.src)}" alt="" loading="lazy">` : x.svg}</span><span><span class="nm">${esc(x.name)}</span><span class="ds">${esc((x.tipo === 'us' ? 'Ultrassom · ' : 'Cistoscopia · ') + x.area)}</span></span></a>`;
   function atlasList() {
     cur = null; document.title = 'Atlas · Escores em Urologia';
     $('#view').innerHTML = `<div class="vw" style="padding-bottom:12px"><div class="top"><a href="#" class="bk" id="back">← Escores</a></div>
-      <h1>Atlas de cistoscopia e ultrassom</h1><p class="lead">Piloto com ${AT.length} achados. Cada um traz esquema, como reconhecer, diferenciais, conduta e frase pronta para o laudo. Os achados de ultrassom têm foto real do Radiopaedia, com crédito ao autor; os de cistoscopia, por enquanto, só esquema.</p>
+      <h1>Atlas de cistoscopia e ultrassom</h1><p class="lead">Piloto com ${AT.length} achados. Cada um traz esquema, como reconhecer, diferenciais, conduta e frase pronta para o laudo. Os achados têm foto real com crédito: ultrassom do Radiopaedia e cistoscopia do <i>Digital Atlas of Cystoscopy</i> do Dr. Jan Schönebeck. O resíduo pós-miccional tem só esquema.</p>
       <div class="acts"><a class="ab" href="#laudo">Montar laudo</a><a class="ab" href="#estudo">Modo estudo</a></div></div>
       ${TIPOS.map(([t, nm, c]) => `<section class="ar"><h2 class="bd" style="background:${c}">${nm}</h2>${t === 'cisto' ? VID_HTML : ''}<div class="grid">${AT.filter(x => x.tipo === t).map(acard).join('')}</div></section>`).join('')}`;
     $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
@@ -265,7 +266,7 @@
     cur = null; document.title = 'Modo estudo · Atlas';
     const pool = AT.filter(x => x.tipo === ES.tipo);
     if (next || !ES.x || ES.x.tipo !== ES.tipo) { let y; do { y = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && ES.x && y.id === ES.x.id); ES.x = y; ES.opts = shuffle([y, ...shuffle(pool.filter(p => p.id !== y.id)).slice(0, 3)]); ES.done = false; }
-    const x = ES.x, img = x.foto ? `<img src="${esc(x.foto.src)}" alt="Imagem para identificar">` : `<div class="nolab">${x.svg}</div>`;
+    const x = ES.x, img = x.foto ? `<img src="${esc(x.foto.src)}" alt="Imagem para identificar"${x.foto.schon ? ' class="sm"' : ''}>` : `<div class="nolab">${x.svg}</div>`;
     $('#view').innerHTML = `<h2 class="bd" style="background:#d7f0ff">MODO ESTUDO</h2><div class="vw"><div class="top"><a href="#atlas" class="bk">← Atlas</a></div>
       <h1>Qual é o achado?</h1><p class="lead">Acertos nesta sessão: ${ES.ok} de ${ES.n}.</p>
       <div class="seg" role="group" aria-label="Exame">${TIPOS.map(([t, nm]) => `<button type="button" class="sg${ES.tipo === t ? ' on' : ''}" data-tipo="${t}" aria-pressed="${ES.tipo === t}">${nm === 'CISTOSCOPIA' ? 'Cistoscopia' : 'Ultrassom'}</button>`).join('')}</div>
@@ -279,7 +280,7 @@
       if (ES.done) return; ES.done = true; ES.n++; const hit = b.dataset.id === x.id; if (hit) ES.ok++;
       document.querySelectorAll('.op').forEach(o => { o.disabled = true; if (o.dataset.id === x.id) o.classList.add('ok'); else if (o === b) o.classList.add('no'); });
       const an = $('#ans'); an.hidden = false;
-      an.innerHTML = `<p class="vr ${hit ? 'ok' : 'no'}">${hit ? '✓ Correto' : '✗ Resposta: ' + esc(x.name)}</p><p>${esc(x.rec)}</p>${x.foto ? `<p class="cr">Imagem: ${esc(x.foto.autor)}, Radiopaedia.org (rID ${esc(x.foto.rid)}), CC BY-NC-SA 3.0.</p>` : ''}<a href="#atlas-${x.id}">Abrir a ficha completa</a>`;
+      an.innerHTML = `<p class="vr ${hit ? 'ok' : 'no'}">${hit ? '✓ Correto' : '✗ Resposta: ' + esc(x.name)}</p><p>${esc(x.rec)}</p>${x.foto ? `<p class="cr">${credit(x.foto)}</p>` : ''}<a href="#atlas-${x.id}">Abrir a ficha completa</a>`;
       $('.vw .lead').textContent = 'Acertos nesta sessão: ' + ES.ok + ' de ' + ES.n + '.';
     });
   }
@@ -287,7 +288,7 @@
   function atlasItem(x) {
     cur = null; document.title = x.name + ' · Atlas';
     const T = TIPOS.find(t => t[0] === x.tipo);
-    const f = x.foto, foto = f ? `<figure class="ph"><img src="${esc(f.src)}" alt="Ultrassom: ${esc(x.name)}" loading="lazy"><figcaption>${esc(f.legenda)}<br>Caso cortesia de ${esc(f.autor)}, <a href="https://radiopaedia.org/" target="_blank" rel="noopener">Radiopaedia.org</a>, <a href="${esc(f.caso)}" target="_blank" rel="noopener">rID ${esc(f.rid)}</a>. Licença <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>.</figcaption></figure>` : '';
+    const f = x.foto, foto = f ? `<figure class="ph"><img src="${esc(f.src)}" alt="${x.tipo === 'us' ? 'Ultrassom' : 'Cistoscopia'}: ${esc(x.name)}" loading="lazy"${f.schon ? ' class="sm"' : ''}><figcaption>${esc(f.legenda)}<br>${credit(f)}</figcaption></figure>` : '';
     $('#view').innerHTML = `<h2 class="bd" style="background:${T[2]}">ATLAS · ${T[1]}</h2>
       <div class="vw"><div class="top"><a href="#atlas" class="bk">← Atlas</a></div>
       <h1>${esc(x.name)}</h1><p class="lead">${esc(x.area)}</p>
