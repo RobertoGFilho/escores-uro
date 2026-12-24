@@ -1103,6 +1103,66 @@
   });
   GUIDE0.adam = [['Quando usar', 'Homem acima de 40 anos com queixas de libido, ereção, energia, humor ou desempenho físico, para decidir quem deve dosar testosterona.'], ['Como aplicar', 'Autoaplicado: 10 perguntas de resposta sim ou não sobre o estado atual.'], ['Como interpretar', 'Positivo se “sim” na pergunta 1 (libido) ou 7 (ereção), ou em 3 ou mais das outras. Positivo não é diagnóstico: confirme com testosterona total matinal em duas ocasiões.']];
 
+  S.push({
+    id: 'volprost', area: 'hpb', name: 'Volume prostático (elipsoide)', short: 'L × T × AP × 0,52 pelo ultrassom, com protrusão intravesical (IPP)',
+    tags: 'volume prostatico prostata elipsoide ultrassom usg transretal suprapúbico ipp protrusao intravesical lobo mediano hpb',
+    fields: [n('l', 'Longitudinal (craniocaudal)', 'cm'), n('t', 'Transverso', 'cm'), n('ap', 'Anteroposterior', 'cm'), h('Opcional'), n('ipp', 'Protrusão intravesical (IPP)', 'mm')],
+    bands: [[0, 29.99, 'Volume abaixo de 30 mL', 0, '< 30 mL'], [30, 40, 'Volume de 30 a 40 mL', 1, '30–40 mL'], [40.01, 80, 'Volume acima de 40 mL (até 80 mL)', 2, '> 40–80 mL'], [80.01, 9999, 'Volume acima de 80 mL', 3, '> 80 mL']],
+    calc(v) {
+      if (!(has(v.l) && has(v.t) && has(v.ap))) return { inc: true, msg: 'Informe as três medidas' };
+      const vol = +v.l * +v.t * +v.ap * 0.52, b = band(Math.round(vol * 100) / 100, this.bands), rows = [['Fórmula', fmt(+v.l, 1) + ' × ' + fmt(+v.t, 1) + ' × ' + fmt(+v.ap, 1) + ' × 0,52']];
+      let ippTxt = '';
+      if (has(v.ipp)) { const i = +v.ipp, g = i < 5 ? 1 : i <= 10 ? 2 : 3; rows.push(['IPP', fmt(i, 1) + ' mm: grau ' + g + (g === 3 ? ' (forte preditor de obstrução infravesical)' : '')]); ippTxt = ' Protrusão intravesical de ' + fmt(i, 1) + ' mm (grau ' + g + ').'; }
+      return { score: Math.round(vol * 10) / 10, unit: 'mL', label: b[2], lvl: b[3], rows, copy: 'Próstata medindo ' + fmt(+v.l, 1) + ' × ' + fmt(+v.t, 1) + ' × ' + fmt(+v.ap, 1) + ' cm, volume estimado de ' + fmt(vol, 1) + ' mL.' + ippTxt };
+    },
+    note: 'O ultrassom transretal é mais preciso que o suprapúbico. As faixas não são diagnóstico: servem para decisões da EAU, como inibidor da 5-alfa-redutase com próstata acima de 40 mL e RTU-P como padrão entre 30 e 80 mL. IPP graduada como grau 1 abaixo de 5 mm, grau 2 de 5 a 10 mm e grau 3 acima de 10 mm.',
+    src: [['EAU Guidelines: Management of non-neurogenic male LUTS', URO.luts], ['Chia SJ et al. BJU Int 2003;91:371 (protrusão intravesical)'], ['Terris MK, Stamey TA. J Urol 1991;145:984 (volume pelo elipsoide)']]
+  });
+  GUIDE0.volprost = [['Quando usar', 'Ao medir a próstata no ultrassom, para estimar o volume e decidir tratamento clínico ou técnica cirúrgica na HPB, e para a densidade do PSA.'], ['Como medir', 'Longitudinal e anteroposterior no corte sagital; transverso no corte axial, na maior dimensão. A IPP é medida no corte sagital, da ponta do lobo mediano até a base da bexiga, com bexiga entre 100 e 200 mL.'], ['Como interpretar', 'Volume = L × T × AP × 0,52 (fórmula do elipsoide). A densidade do PSA está na área de Uro-oncologia.']];
+
+  S.push({
+    id: 'residuo', area: 'hpb', name: 'Resíduo pós-miccional e eficiência miccional', short: 'Volume vesical pelo ultrassom (T × AP × L × 0,52) e eficiência de esvaziamento',
+    tags: 'residuo pos miccional rpm pvr volume vesical bexiga ultrassom eficiencia miccional retencao urinaria cronica',
+    bands: [[0, 150, 'Até 150 mL', 0, '≤ 150 mL'], [150.01, 300, 'Acima de 150 mL (até 300 mL)', 2, '> 150–300 mL'], [300.01, 99999, 'Acima de 300 mL', 3, '> 300 mL']],
+    fields: [n('t', 'Transverso', 'cm'), n('ap', 'Anteroposterior', 'cm'), n('l', 'Longitudinal', 'cm'), n('pvr', 'Ou resíduo já medido (bladder scan)', 'mL'), h('Opcional: para a eficiência miccional'), n('vv', 'Volume urinado (fluxometria)', 'mL')],
+    calc(v) {
+      const pvr = has(v.t) && has(v.ap) && has(v.l) ? +v.t * +v.ap * +v.l * 0.52 : has(v.pvr) ? +v.pvr : null;
+      if (pvr === null) return { inc: true, msg: 'Informe as três medidas ou o resíduo' };
+      const rows = []; if (has(v.t) && has(v.ap) && has(v.l)) rows.push(['Fórmula', fmt(+v.t, 1) + ' × ' + fmt(+v.ap, 1) + ' × ' + fmt(+v.l, 1) + ' × 0,52']);
+      let ef = ''; if (has(v.vv) && +v.vv + pvr > 0) { const e = +v.vv / (+v.vv + pvr) * 100; rows.push(['Eficiência miccional', fmt(e, 0) + '% (urinado ÷ capacidade total)']); ef = ' Eficiência miccional de ' + fmt(e, 0) + '%.'; }
+      const lab = pvr > 300 ? 'Acima de 300 mL' : pvr > 150 ? 'Acima de 150 mL (até 300 mL)' : 'Até 150 mL';
+      rows.push(['Lembrete', pvr > 300 ? 'Repita a medida. EAU: considerar cateterismo intermitente na bexiga hipoativa com resíduo acima de 300 mL. AUA: resíduo acima de 300 mL em duas medidas, por 6 meses ou mais, define retenção urinária crônica.' : pvr > 150 ? 'Repita a medida. EAU: evitar antimuscarínico (isolado ou com alfabloqueador) com resíduo acima de 150 mL.' : 'Não há ponto de corte único de normalidade; correlacione com sintomas e fluxometria.']);
+      return { score: Math.round(pvr), unit: 'mL', label: lab, lvl: pvr > 300 ? 3 : pvr > 150 ? 2 : -1, rows, copy: 'Resíduo pós-miccional estimado em ' + fmt(pvr, 0) + ' mL.' + ef };
+    },
+    note: 'Meça logo após a micção, de preferência em até 10 minutos, e repita se o valor for alto: o resíduo varia muito entre medidas. A EAU recomenda medir o resíduo na avaliação de LUTS, sem definir um valor normal; usa 150 mL como limite para evitar antimuscarínico e 300 mL para considerar cateterismo intermitente na bexiga hipoativa.',
+    src: [['EAU Guidelines: Management of non-neurogenic male LUTS', URO.luts], ['Stoffel JT et al. AUA White Paper: nonneurogenic chronic urinary retention. J Urol 2017;198:153', URO.aua]]
+  });
+  GUIDE0.residuo = [['Quando usar', 'Na avaliação de LUTS, retenção, bexiga neurogênica ou antes de iniciar antimuscarínico, junto com a fluxometria.'], ['Como medir', 'Bexiga logo após urinar: transverso no corte axial, anteroposterior e longitudinal no sagital. Volume = T × AP × L × 0,52.'], ['Como interpretar', 'Eficiência miccional = volume urinado ÷ (volume urinado + resíduo) × 100. Acima de 150 mL, a EAU recomenda evitar antimuscarínico; acima de 300 mL de forma persistente, a AUA define retenção crônica.']];
+
+  S.push({
+    id: 'voltest', area: 'andro', name: 'Volume testicular', short: 'Fórmula de Lambert (× 0,71) e do elipsoide (× 0,52), com assimetria entre os lados',
+    tags: 'volume testicular testiculo lambert elipsoide orquidometro atrofia assimetria varicocele infertilidade',
+    fields: [h('Testículo direito'), n('dl', 'Comprimento', 'cm'), n('dw', 'Largura', 'cm'), n('dh', 'Altura (AP)', 'cm'), h('Testículo esquerdo'), n('el', 'Comprimento', 'cm'), n('ew', 'Largura', 'cm'), n('eh', 'Altura (AP)', 'cm')],
+    calc(v) {
+      const vd = has(v.dl) && has(v.dw) && has(v.dh) ? +v.dl * +v.dw * +v.dh : null, ve = has(v.el) && has(v.ew) && has(v.eh) ? +v.el * +v.ew * +v.eh : null;
+      if (vd === null && ve === null) return { inc: true, msg: 'Informe as três medidas de pelo menos um testículo' };
+      const rows = [], parts = [];
+      if (vd !== null) { rows.push(['Direito', fmt(vd * 0.71, 1) + ' mL (Lambert) · ' + fmt(vd * 0.52, 1) + ' mL (elipsoide)']); parts.push('direito ' + fmt(vd * 0.71, 1) + ' mL'); }
+      if (ve !== null) { rows.push(['Esquerdo', fmt(ve * 0.71, 1) + ' mL (Lambert) · ' + fmt(ve * 0.52, 1) + ' mL (elipsoide)']); parts.push('esquerdo ' + fmt(ve * 0.71, 1) + ' mL'); }
+      let score = fmt((vd ?? ve) * 0.71, 1), label = 'Volume pela fórmula de Lambert', lvl = -1, extra = '';
+      if (vd !== null && ve !== null) {
+        const a = vd * 0.71, b = ve * 0.71, big = Math.max(a, b), diff = big - Math.min(a, b), pct = big ? diff / big * 100 : 0;
+        score = fmt(pct, 0); label = diff > 2 || pct > 20 ? 'Assimetria significativa (> 2 mL ou > 20%)' : 'Sem assimetria significativa';
+        lvl = diff > 2 || pct > 20 ? 2 : 0; rows.push(['Diferença', fmt(diff, 1) + ' mL (' + fmt(pct, 0) + '% do maior)']); extra = ' Diferença de ' + fmt(diff, 1) + ' mL (' + fmt(pct, 0) + '%).';
+        return { score, unit: '% de assimetria', label, lvl, rows, copy: 'Volumes testiculares (Lambert): ' + parts.join(', ') + '.' + extra };
+      }
+      return { score, unit: 'mL', label, lvl, rows, copy: 'Volume testicular (Lambert): ' + parts.join(', ') + '.' };
+    },
+    note: 'A fórmula de Lambert (0,71) se aproxima melhor do orquidômetro e do volume real; a do elipsoide (0,52) subestima. Assimetria acima de 2 mL ou 20% é o critério da EAU para tratar varicocele no adolescente. Assimetria deve ser confirmada em duas consultas com 6 meses de intervalo. No câncer de testículo, a EAU considera alto risco de GCNIS contralateral o testículo com menos de 12 mL e/ou história de criptorquidia (discutir biópsia).',
+    src: [['Sakamoto H et al. Urology 2007;69:152 (fórmulas de volume testicular)'], ['EAU Guidelines: Paediatric urology (varicocele)', 'https://uroweb.org/guidelines/paediatric-urology'], ['EAU Guidelines: Testicular cancer', URO.tc]]
+  });
+  GUIDE0.voltest = [['Quando usar', 'Investigação de infertilidade, varicocele (sobretudo no adolescente), hipogonadismo e seguimento de criptorquidia.'], ['Como medir', 'Ultrassom com transdutor linear: comprimento e altura no corte longitudinal, largura no transversal, sem comprimir o testículo.'], ['Como interpretar', 'Volume = C × L × A × 0,71 (Lambert). Compare os dois lados: diferença acima de 2 mL ou 20% é significativa.']];
+
   /* ---------- Guia "como e quando usar" (aparece antes de cada escore) ---------- */
   const GUIDE = {
     ipss: [['Quando usar', 'Avaliação inicial de todo homem com LUTS e no seguimento de tratamento clínico ou cirúrgico da HPB.'], ['Como aplicar', 'Autoaplicado ou lido ao paciente, referente ao último mês. Os 7 itens somam de 0 a 35; a pergunta de qualidade de vida é registrada à parte e não entra na soma.'], ['Como interpretar', 'Leve (0–7) costuma ir para observação vigilante; moderado e grave orientam tratamento. Queda de 3 pontos ou mais já é melhora percebida pelo paciente.']],
@@ -1147,5 +1207,5 @@
 
   G.URO_AREAS = AREAS;
   G.URO_SCORES = S;
-  G.URO_UPDATED = '24/12/2026 (v4.2)';
+  G.URO_UPDATED = '24/12/2026 (v5)';
 })(typeof window !== 'undefined' ? window : globalThis);

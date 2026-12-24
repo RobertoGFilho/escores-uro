@@ -165,11 +165,17 @@
     res.className = 'res ' + l;
     res.innerHTML = `<div class="sc0"><span class="big">${esc(r.score)}</span>${r.of ? `<span class="of">/ ${esc(r.of)}</span>` : ''}${r.unit ? `<span class="of">${esc(r.unit)}</span>` : ''}</div><p class="lb">${esc(r.label)}</p>
       ${r.rows ? `<dl>${r.rows.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>` : ''}
-      ${r.copy ? '<button type="button" class="cp" id="copy">Copiar para o prontuário</button>' : ''}`;
+      <button type="button" class="cp" id="copy">Copiar resultado</button>`;
     mini.className = 'mini ' + l; mini.innerHTML = `<b>${esc(r.score)}${r.of ? ' / ' + esc(r.of) : ''}</b><span>${esc(r.label)}</span><button type="button" id="seeres">ver</button>`;
     const num = typeof r.score === 'number' ? r.score : null;
     document.querySelectorAll('.bt tbody tr').forEach((t, i) => { const b = s.bands[i]; if (r.nob) return t.classList.remove('on'); t.classList.toggle('on', num !== null ? num >= b[0] && num <= b[1] : (t.dataset.l === r.label || t.dataset.l.includes(r.label))); });
-    const cp = $('#copy'); if (cp) cp.onclick = () => { navigator.clipboard?.writeText(r.copy).then(() => { cp.textContent = 'Copiado ✓'; setTimeout(() => cp.textContent = 'Copiar para o prontuário', 1500); }).catch(() => { cp.textContent = 'Cópia bloqueada: selecione o texto'; }); };
+    const cp = $('#copy'); if (cp) cp.onclick = () => copyBtn(cp, resultText(s, r), 'Copiar resultado');
+  }
+  function resultText(s, r) {
+    const d = new Date().toLocaleDateString('pt-BR'), sc = String(r.score) + (r.of ? '/' + r.of : '') + (r.unit ? ' ' + r.unit : '');
+    const out = [s.name + ' (' + d + ')', '• Resultado: ' + sc + ' – ' + r.label + '.'];
+    if (r.copy) out.push('• ' + r.copy.trim());
+    return out.join('\n');
   }
   function setVal(fid, val) {
     const s = cur; const v = st.vals[s.id] = st.vals[s.id] || {};
@@ -210,10 +216,72 @@
   function atlasList() {
     cur = null; document.title = 'Atlas · Escores em Urologia';
     $('#view').innerHTML = `<div class="vw" style="padding-bottom:12px"><div class="top"><a href="#" class="bk" id="back">← Escores</a></div>
-      <h1>Atlas de cistoscopia e ultrassom</h1><p class="lead">Piloto com ${AT.length} achados. Cada um traz esquema, como reconhecer, diferenciais, conduta e frase pronta para o laudo. Os achados de ultrassom têm foto real do Radiopaedia, com crédito ao autor; os de cistoscopia, por enquanto, só esquema.</p></div>
+      <h1>Atlas de cistoscopia e ultrassom</h1><p class="lead">Piloto com ${AT.length} achados. Cada um traz esquema, como reconhecer, diferenciais, conduta e frase pronta para o laudo. Os achados de ultrassom têm foto real do Radiopaedia, com crédito ao autor; os de cistoscopia, por enquanto, só esquema.</p>
+      <div class="acts"><a class="ab" href="#laudo">Montar laudo</a><a class="ab" href="#estudo">Modo estudo</a></div></div>
       ${TIPOS.map(([t, nm, c]) => `<section class="ar"><h2 class="bd" style="background:${c}">${nm}</h2><div class="grid">${AT.filter(x => x.tipo === t).map(acard).join('')}</div></section>`).join('')}`;
     $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
   }
+  /* ---------- laudo com campos ---------- */
+  const fld = (line, k) => esc(line).replace(/\[([^\]]*)\]/g, (m, c) => {
+    const o = c.split('/').map(x => x.trim()).filter(Boolean);
+    if (o.length > 1) return `<select class="lf" data-k="${k}"><option value="">${esc(o.join(' / '))}</option>${o.map(x => `<option>${x}</option>`).join('')}</select>`;
+    const blank = !c.trim() || c.trim() === 'x' || c.includes('×');
+    return `<input class="lf" data-k="${k}" ${blank ? 'placeholder="…" inputmode="decimal"' : `value="${c}"`} size="${Math.max(3, Math.min(18, c.length + 1))}" aria-label="campo do laudo">`;
+  });
+  const liHTML = (lines, k) => lines.map((l, i) => `<li><label class="ck"><input type="checkbox" class="inc" checked aria-label="incluir este tópico"></label><span>${fld(l, k + '-' + i)}</span></li>`).join('');
+  const liText = root => [...root.querySelectorAll('li')].filter(li => li.querySelector('.inc')?.checked !== false).map(li => {
+    const sp = li.querySelector('span').cloneNode(true);
+    sp.querySelectorAll('.lf').forEach((el, j) => { const src = li.querySelectorAll('.lf')[j]; el.replaceWith(document.createTextNode(src.value.trim() || '[  ]')); });
+    return '• ' + sp.textContent.replace(/\s+/g, ' ').trim();
+  });
+  const copyBtn = (btn, text, lab) => navigator.clipboard?.writeText(text).then(() => { btn.textContent = 'Copiado ✓'; setTimeout(() => btn.textContent = lab, 1500); }).catch(() => { btn.textContent = 'Cópia bloqueada: selecione o texto'; });
+
+  /* ---------- laudo montável ---------- */
+  const LM = { tipo: 'cisto', sel: [] };
+  function builder(pre) {
+    cur = null; document.title = 'Montar laudo · Atlas';
+    if (pre) { const x = AT.find(a => a.id === pre); if (x) { LM.tipo = x.tipo; if (!LM.sel.includes(pre)) LM.sel.push(pre); } }
+    const list = AT.filter(x => x.tipo === LM.tipo);
+    LM.sel = LM.sel.filter(id => list.some(x => x.id === id));
+    $('#view').innerHTML = `<h2 class="bd" style="background:#d7f0ff">MONTAR LAUDO</h2><div class="vw"><div class="top"><a href="#atlas" class="bk">← Atlas</a></div>
+      <h1>Montar laudo</h1><p class="lead">Marque os achados, ajuste os campos e desmarque os tópicos que não se aplicam. O texto é copiado em tópicos, pronto para o prontuário.</p>
+      <div class="seg" role="group" aria-label="Exame">${TIPOS.map(([t, nm]) => `<button type="button" class="sg${LM.tipo === t ? ' on' : ''}" data-tipo="${t}" aria-pressed="${LM.tipo === t}">${nm === 'CISTOSCOPIA' ? 'Cistoscopia' : 'Ultrassom'}</button>`).join('')}</div>
+      <div class="cols"><div class="fm"><fieldset class="pick"><legend>Achados</legend>${list.map(x => `<label class="pk"><input type="checkbox" data-id="${x.id}" ${LM.sel.includes(x.id) ? 'checked' : ''}> ${esc(x.name)}</label>`).join('')}</fieldset></div>
+      <aside class="rs"><div class="lau" id="lm">${LM.sel.length ? LM.sel.map(id => { const x = AT.find(a => a.id === id); return `<section class="lmx"><b>${esc(x.name)}</b><ul>${liHTML(x.laudo, id)}</ul></section>`; }).join('') : `<p class="empty">Marque ao menos um achado${LM.tipo === 'cisto' ? ' (para exame normal, marque “Bexiga normal”)' : ''}.</p>`}
+        <label class="cc">Conclusão (opcional)<textarea id="lmc" rows="2" placeholder="Ex.: Lesão vesical sugestiva de neoplasia urotelial."></textarea></label>
+        <button type="button" class="cp" id="lmcopy" ${LM.sel.length ? '' : 'disabled'}>Copiar laudo</button></div></aside></div></div>`;
+    $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
+    document.querySelectorAll('.sg').forEach(b => b.onclick = () => { LM.tipo = b.dataset.tipo; builder(); });
+    document.querySelectorAll('.pick input').forEach(c => c.onchange = () => { const id = c.dataset.id; c.checked ? LM.sel.push(id) : LM.sel.splice(LM.sel.indexOf(id), 1); const y = scrollY; builder(); scrollTo(0, y); });
+    $('#lmcopy').onclick = e => { const c = $('#lmc').value.trim(); copyBtn(e.target, (LM.tipo === 'cisto' ? 'Cistoscopia' : 'Ultrassonografia') + '\n' + liText($('#lm')).join('\n') + (c ? '\nConclusão: ' + c : ''), 'Copiar laudo'); };
+  }
+
+  /* ---------- modo estudo ---------- */
+  const ES = { tipo: 'us', ok: 0, n: 0, x: null, opts: [] };
+  const shuffle = arr => arr.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+  function study(next) {
+    cur = null; document.title = 'Modo estudo · Atlas';
+    const pool = AT.filter(x => x.tipo === ES.tipo);
+    if (next || !ES.x || ES.x.tipo !== ES.tipo) { let y; do { y = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && ES.x && y.id === ES.x.id); ES.x = y; ES.opts = shuffle([y, ...shuffle(pool.filter(p => p.id !== y.id)).slice(0, 3)]); ES.done = false; }
+    const x = ES.x, img = x.foto ? `<img src="${esc(x.foto.src)}" alt="Imagem para identificar">` : `<div class="nolab">${x.svg}</div>`;
+    $('#view').innerHTML = `<h2 class="bd" style="background:#d7f0ff">MODO ESTUDO</h2><div class="vw"><div class="top"><a href="#atlas" class="bk">← Atlas</a></div>
+      <h1>Qual é o achado?</h1><p class="lead">Acertos nesta sessão: ${ES.ok} de ${ES.n}.</p>
+      <div class="seg" role="group" aria-label="Exame">${TIPOS.map(([t, nm]) => `<button type="button" class="sg${ES.tipo === t ? ' on' : ''}" data-tipo="${t}" aria-pressed="${ES.tipo === t}">${nm === 'CISTOSCOPIA' ? 'Cistoscopia' : 'Ultrassom'}</button>`).join('')}</div>
+      <div class="cols"><div class="fm"><figure class="big qz">${img}${x.foto ? '' : '<figcaption>Esquema sem legendas.</figcaption>'}</figure></div>
+      <aside class="rs"><div class="opts">${ES.opts.map(o => `<button type="button" class="op" data-id="${o.id}">${esc(o.name)}</button>`).join('')}</div>
+      <div id="ans" hidden></div><button type="button" class="cp" id="nx">Próxima imagem</button></aside></div></div>`;
+    $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
+    document.querySelectorAll('.sg').forEach(b => b.onclick = () => { ES.tipo = b.dataset.tipo; study(true); });
+    $('#nx').onclick = () => study(true);
+    document.querySelectorAll('.op').forEach(b => b.onclick = () => {
+      if (ES.done) return; ES.done = true; ES.n++; const hit = b.dataset.id === x.id; if (hit) ES.ok++;
+      document.querySelectorAll('.op').forEach(o => { o.disabled = true; if (o.dataset.id === x.id) o.classList.add('ok'); else if (o === b) o.classList.add('no'); });
+      const an = $('#ans'); an.hidden = false;
+      an.innerHTML = `<p class="vr ${hit ? 'ok' : 'no'}">${hit ? '✓ Correto' : '✗ Resposta: ' + esc(x.name)}</p><p>${esc(x.rec)}</p>${x.foto ? `<p class="cr">Imagem: ${esc(x.foto.autor)}, Radiopaedia.org (rID ${esc(x.foto.rid)}), CC BY-NC-SA 3.0.</p>` : ''}<a href="#atlas-${x.id}">Abrir a ficha completa</a>`;
+      $('.vw .lead').textContent = 'Acertos nesta sessão: ' + ES.ok + ' de ' + ES.n + '.';
+    });
+  }
+
   function atlasItem(x) {
     cur = null; document.title = x.name + ' · Atlas';
     const T = TIPOS.find(t => t[0] === x.tipo);
@@ -226,16 +294,18 @@
         <div><dt>Como reconhecer</dt><dd>${esc(x.rec)}</dd></div>
         <div><dt>Diagnóstico diferencial</dt><dd>${esc(x.dif)}</dd></div>
         <div><dt>Conduta</dt><dd>${esc(x.cond)}</dd></div></dl>
-        <div class="lau"><b>Modelo de laudo</b><ul id="laudo">${x.laudo.map(l => `<li>${esc(l)}</li>`).join('')}</ul><button type="button" class="cp" id="copyl">Copiar laudo</button></div>
+        <div class="lau"><b>Modelo de laudo</b><p class="hn">Preencha os campos; desmarque o que não se aplica.</p><ul id="laudo">${liHTML(x.laudo, x.id)}</ul><button type="button" class="cp" id="copyl">Copiar laudo</button> <a class="sb2" href="#laudo-${x.id}">Juntar com outros achados</a></div>
         <div class="src"><b>Referências</b><ul>${x.src.map(r => `<li>${r[1] ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>` : esc(r[0])}</li>`).join('')}</ul></div>
       </aside></div></div>`;
     $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
-    $('#copyl').onclick = e => navigator.clipboard?.writeText(x.laudo.map(l => '• ' + l).join('\n')).then(() => { e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar laudo', 1500); }).catch(() => { e.target.textContent = 'Cópia bloqueada: selecione o texto'; });
+    $('#copyl').onclick = e => copyBtn(e.target, liText($('#laudo')).join('\n'), 'Copiar laudo');
   }
 
   function route() {
     const hs = location.hash.slice(1);
     if (hs === 'atlas') return atlasList();
+    if (hs === 'laudo' || hs.startsWith('laudo-')) return builder(hs.slice(6) || null);
+    if (hs === 'estudo') return study();
     if (hs.startsWith('atlas-')) { const x = AT.find(a => a.id === hs.slice(6)); if (x) return atlasItem(x); }
     const s = S.find(x => x.id === hs);
     if (s) open(s);

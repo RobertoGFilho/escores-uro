@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escores em Urologia</title>
-<meta name="claude:search" content="Aplicativo de bolso com calculadoras de escores e classificações de urologia, organizado por áreas com faixas coloridas e barra de busca. O usuário marca os critérios e vê na hora a pontuação, a classificação com cor de risco e as fontes (EAU, AUA). Cada escore traz um resumo de como e quando usar, e há um atlas de cistoscopia e ultrassom com esquemas e modelos de laudo. Inclui IPSS, cough test, standing cough test (MSIGS), função renal, IIEF, PI-RADS, Bosniak, R.E.N.A.L., EORTC, S.T.O.N.E., AAST, Clavien-Dindo, Charlson, ADAM, IMDC, CUETO, EPIC-26, diário miccional e outros, com figuras para critérios visuais. Lembra uma calculadora médica tipo MDCalc.">
+<meta name="claude:search" content="Aplicativo de bolso com calculadoras de escores e classificações de urologia, organizado por áreas com faixas coloridas e barra de busca. O usuário marca os critérios e vê na hora a pontuação, a classificação com cor de risco e as fontes (EAU, AUA). Cada escore traz um resumo de como e quando usar, e há um atlas de cistoscopia e ultrassom com fotos, esquemas, laudo montável e modo estudo. Inclui IPSS, cough test, standing cough test (MSIGS), função renal, IIEF, PI-RADS, Bosniak, R.E.N.A.L., EORTC, S.T.O.N.E., AAST, Clavien-Dindo, Charlson, volume prostático, resíduo pós-miccional, volume testicular, ADAM, IMDC, CUETO, EPIC-26, diário miccional e outros, com figuras para critérios visuais. Lembra uma calculadora médica tipo MDCalc.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -130,6 +130,16 @@ figure.big svg{max-height:360px}figure img{width:100%;border-radius:8px;display:
 .lau{margin-top:16px;background:var(--card);border-radius:12px;padding:12px 14px}.lau ul{margin:6px 0 12px;padding-left:20px}.lau li{margin:4px 0}
 .sb{display:flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--card);font-weight:600;text-decoration:none}
 .res.neu{border-color:var(--acc)}
+.lau ul{list-style:none;padding-left:0}.lau li{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.lau .ck{flex:none;padding-top:3px}.lau .ck input{width:18px;height:18px}
+.lf{font:inherit;font-size:15px;border:1px solid #9fb3c8;border-radius:6px;padding:2px 6px;margin:1px 2px;background:#fff;max-width:100%}.lf:focus{outline:2px solid #2f6fdb;outline-offset:1px}
+.hn{font-size:13px;color:var(--mut,#5b6b7a);margin:4px 0 0}.sb2{margin-left:10px;font-weight:600;font-size:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}.ab{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:#1d3a5f;color:#fff;font-weight:700;text-decoration:none}
+.seg{display:flex;gap:8px;margin:8px 0 16px}.sg{font:inherit;font-weight:600;min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid #1d3a5f;background:#fff;color:#1d3a5f;cursor:pointer}.sg.on{background:#1d3a5f;color:#fff}
+.pick{border:0;padding:0;margin:0;display:grid;gap:6px}.pick legend{font-weight:800;margin-bottom:6px}.pk{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--card);cursor:pointer}.pk input{width:20px;height:20px}
+.lmx{margin-bottom:10px}.cc{display:grid;gap:4px;font-weight:600;margin:8px 0 12px}.cc textarea{font:inherit;font-weight:400;border:1px solid #9fb3c8;border-radius:8px;padding:8px}
+.opts{display:grid;gap:8px}.op{font:inherit;font-weight:600;text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid #c8d3df;background:#fff;cursor:pointer;color:inherit}.op.ok{border-color:#1e7b34;background:#e3f5e7}.op.no{border-color:#b42318;background:#fde8e6}
+.vr{font-weight:800}.vr.ok{color:#1e7b34}.vr.no{color:#b42318}#ans{margin:12px 0}.cr{font-size:13px;color:var(--mut,#5b6b7a)}
+.qz img{width:100%;border-radius:8px;display:block}.nolab text{display:none}.nolab svg{width:100%;display:block}.cp:disabled{opacity:.5}
 [hidden]{display:none!important}
 @media(max-width:600px){.bt{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
