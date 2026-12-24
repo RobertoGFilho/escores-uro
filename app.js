@@ -206,22 +206,22 @@
   const AT = window.URO_ATLAS || [];
   const DOC = 'https://claude.ai/artifact/DkYiC9dJa8DfHwSMgoKDu1';
   const TIPOS = [['cisto', 'CISTOSCOPIA', '#e4deff'], ['us', 'ULTRASSONOGRAFIA', '#cce3fd']];
-  const acard = x => `<a class="sc ac" href="#atlas-${x.id}"><span class="th">${x.svg}</span><span><span class="nm">${esc(x.name)}</span><span class="ds">${esc((x.tipo === 'us' ? 'Ultrassom · ' : 'Cistoscopia · ') + x.area)}</span></span></a>`;
+  const acard = x => `<a class="sc ac" href="#atlas-${x.id}"><span class="th">${x.foto ? `<img src="${esc(x.foto.src)}" alt="" loading="lazy">` : x.svg}</span><span><span class="nm">${esc(x.name)}</span><span class="ds">${esc((x.tipo === 'us' ? 'Ultrassom · ' : 'Cistoscopia · ') + x.area)}</span></span></a>`;
   function atlasList() {
     cur = null; document.title = 'Atlas · Escores em Urologia';
     $('#view').innerHTML = `<div class="vw" style="padding-bottom:12px"><div class="top"><a href="#" class="bk" id="back">← Escores</a></div>
-      <h1>Atlas de cistoscopia e ultrassom</h1><p class="lead">Piloto com ${AT.length} achados. Cada um traz esquema, como reconhecer, diferenciais, conduta e frase pronta para o laudo. Os desenhos são esquemas ilustrativos, não imagens de pacientes.</p></div>
+      <h1>Atlas de cistoscopia e ultrassom</h1><p class="lead">Piloto com ${AT.length} achados. Cada um traz esquema, como reconhecer, diferenciais, conduta e frase pronta para o laudo. Os achados de ultrassom têm foto real do Radiopaedia, com crédito ao autor; os de cistoscopia, por enquanto, só esquema.</p></div>
       ${TIPOS.map(([t, nm, c]) => `<section class="ar"><h2 class="bd" style="background:${c}">${nm}</h2><div class="grid">${AT.filter(x => x.tipo === t).map(acard).join('')}</div></section>`).join('')}`;
     $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
   }
   function atlasItem(x) {
     cur = null; document.title = x.name + ' · Atlas';
     const T = TIPOS.find(t => t[0] === x.tipo);
-    const foto = x.foto ? `<figure><img src="${esc(x.foto.src)}" alt="${esc(x.name)}"><figcaption>${esc(x.foto.credito)} · <a href="${esc(x.foto.url)}" target="_blank" rel="noopener">${esc(x.foto.licenca)}</a></figcaption></figure>` : '';
+    const f = x.foto, foto = f ? `<figure class="ph"><img src="${esc(f.src)}" alt="Ultrassom: ${esc(x.name)}" loading="lazy"><figcaption>${esc(f.legenda)}<br>Caso cortesia de ${esc(f.autor)}, <a href="https://radiopaedia.org/" target="_blank" rel="noopener">Radiopaedia.org</a>, <a href="${esc(f.caso)}" target="_blank" rel="noopener">rID ${esc(f.rid)}</a>. Licença <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>.</figcaption></figure>` : '';
     $('#view').innerHTML = `<h2 class="bd" style="background:${T[2]}">ATLAS · ${T[1]}</h2>
       <div class="vw"><div class="top"><a href="#atlas" class="bk">← Atlas</a></div>
       <h1>${esc(x.name)}</h1><p class="lead">${esc(x.area)}</p>
-      <div class="cols"><div class="fm"><figure class="big">${x.svg}<figcaption>Esquema ilustrativo (não é imagem de paciente).</figcaption></figure>${foto}</div>
+      <div class="cols"><div class="fm">${foto}<figure class="big">${x.svg}<figcaption>Esquema ilustrativo.</figcaption></figure></div>
       <aside class="rs"><dl class="at">
         <div><dt>Como reconhecer</dt><dd>${esc(x.rec)}</dd></div>
         <div><dt>Diagnóstico diferencial</dt><dd>${esc(x.dif)}</dd></div>

@@ -1147,5 +1147,5 @@
 
   G.URO_AREAS = AREAS;
   G.URO_SCORES = S;
-  G.URO_UPDATED = '24/12/2026 (v4)';
+  G.URO_UPDATED = '24/12/2026 (v4.1)';
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,5 +1,5 @@
 /* Atlas de cistoscopia e ultrassonografia — dados.
-   Cada achado: {id, tipo: 'cisto'|'us', name, area, svg, rec (como reconhecer), dif (diferenciais), cond (conduta), laudo, src:[[texto,url?]], foto?: {src, credito, licenca, url}}
+   Cada achado: {id, tipo: 'cisto'|'us', name, area, svg, rec (como reconhecer), dif (diferenciais), cond (conduta), laudo, src:[[texto,url?]], foto?: {src, legenda, autor, caso, rid} (Radiopaedia, CC BY-NC-SA 3.0: crédito ao autor + Radiopaedia.org + link do caso e da licença)}
    As figuras são esquemas originais. Fotos reais só de licença aberta, com crédito, ou do próprio Roberto (sem dados do paciente). */
 (function (G) {
   const rp = q => 'https://radiopaedia.org/search?q=' + encodeURIComponent(q);
@@ -95,7 +95,7 @@
       src: [['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts']] },
 
     /* ---------------- ULTRASSOM ---------------- */
-    { id: 'u-hidronefrose', tipo: 'us', name: 'Hidronefrose', area: 'Litíase',
+    { id: 'u-hidronefrose', tipo: 'us', foto: { src: 'img/u-hidronefrose.jpg', legenda: 'Rim direito com dilatação da pelve (P) e dos cálices (F), em paciente com cólica renal.', autor: 'Mohammad Osama Hussein Yonso', caso: 'https://radiopaedia.org/cases/hydronephrosis-1', rid: '17703' },  name: 'Hidronefrose', area: 'Litíase',
       svg: us(kid() + '<path d="M190 112 Q160 110 140 112 M140 112 Q120 90 95 80 M140 112 Q115 112 75 108 M140 112 Q120 135 95 142" stroke="#050505" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="92" cy="80" r="11" fill="#050505"/><circle cx="72" cy="108" r="11" fill="#050505"/><circle cx="92" cy="143" r="11" fill="#050505"/>', lb(200, 100, 'pelve') + lb(30, 60, 'cálices dilatados')),
       rec: 'Sistema coletor anecoico dilatado, com cálices e pelve que se comunicam (padrão ramificado). Graduação SFU: 1 só pelve; 2 pelve e alguns cálices; 3 todos os cálices; 4 com afilamento do parênquima.',
       dif: 'Cistos parapiélicos (não se comunicam), pelve extrarrenal, gestação, bexiga muito cheia (reavaliar após urinar), refluxo vesicoureteral.',
@@ -103,7 +103,7 @@
       laudo: 'Rim [direito] de dimensões [ ] cm, com dilatação pielocalicial [moderada] (grau [3] SFU) e parênquima de espessura preservada. Ureter proximal [dilatado/não caracterizado].',
       src: [['Fernbach SK et al. Pediatr Radiol 1993 (SFU)'], ['Radiopaedia: hidronefrose (casos)', rp('hydronephrosis')]] },
 
-    { id: 'u-cisto', tipo: 'us', name: 'Cisto renal simples', area: 'Uro-oncologia · Rim',
+    { id: 'u-cisto', tipo: 'us', foto: { src: 'img/u-cisto.jpg', legenda: 'Cisto simples: anecoico, parede fina, reforço acústico posterior (achado incidental, Bosniak I).', autor: 'Farrukh Sultanov', caso: 'https://radiopaedia.org/cases/simple-renal-cyst-bosniak-i-1', rid: '212526' },  name: 'Cisto renal simples', area: 'Uro-oncologia · Rim',
       svg: us(kid() + '<circle cx="165" cy="95" r="26" fill="#050505"/><path d="M145 124 L185 124 L200 200 L130 200Z" fill="#7a7a7a"/>', lb(196, 76, 'anecoico') + lb(208, 170, 'reforço acústico posterior')),
       rec: 'Lesão redonda, anecoica, de paredes finas e lisas, sem septos ou nódulos, com reforço acústico posterior.',
       dif: 'Cisto complicado (ecos internos, septos, calcificação), hidronefrose localizada, cisto parapiélico, massa sólida hipoecoica.',
@@ -111,7 +111,7 @@
       laudo: 'Formação cística simples no terço [superior] do rim [esquerdo], cortical, medindo [x] cm, anecoica, de paredes finas e regulares, com reforço acústico posterior (Bosniak I).',
       src: [['Silverman SG et al. Radiology 2019 (Bosniak 2019)'], ['Radiopaedia: cisto renal simples (casos)', rp('simple renal cyst')]] },
 
-    { id: 'u-aml', tipo: 'us', name: 'Angiomiolipoma', area: 'Uro-oncologia · Rim',
+    { id: 'u-aml', tipo: 'us', foto: { src: 'img/u-aml.jpg', legenda: 'Nódulo renal hiperecogênico medido; angiomiolipoma confirmado em TC prévia.', autor: 'Naqibullah Foladi', caso: 'https://radiopaedia.org/cases/renal-angiomyolipomas', rid: '84089' },  name: 'Angiomiolipoma', area: 'Uro-oncologia · Rim',
       svg: us(kid() + '<circle cx="80" cy="100" r="20" fill="#f2f2f2"/><path d="M62 122 L98 122 L104 200 L56 200Z" fill="#202020" opacity=".55"/>', lb(30, 70, 'nódulo hiperecogênico')),
       rec: 'Nódulo cortical bem delimitado, tão ecogênico quanto a gordura do seio renal, sem halo hipoecoico e sem componente cístico; pode ter discreta sombra acústica.',
       dif: 'Carcinoma de células renais hiperecogênico: cerca de um terço dos CCR pequenos são hiperecogênicos. Halo hipoecoico ou áreas císticas falam a favor de CCR.',
@@ -119,7 +119,7 @@
       laudo: 'Nódulo hiperecogênico, homogêneo e bem delimitado no terço [médio] do rim [direito], medindo [x] cm, sem halo hipoecoico, sugestivo de angiomiolipoma. Sugere-se confirmação por TC.',
       src: [['EAU Guidelines: Renal cell carcinoma (massas renais benignas)', 'https://uroweb.org/guidelines/renal-cell-carcinoma'], ['Radiopaedia: angiomiolipoma renal (casos)', rp('renal angiomyolipoma')]] },
 
-    { id: 'u-massa', tipo: 'us', name: 'Massa renal sólida', area: 'Uro-oncologia · Rim',
+    { id: 'u-massa', tipo: 'us', foto: { src: 'img/u-massa.jpg', legenda: 'Massa renal heterogênea em carcinoma de células renais avançado (com trombo tumoral na veia renal).', autor: 'Ian Bickle', caso: 'https://radiopaedia.org/cases/renal-cell-carcinoma-with-renal-vein-tumour-thrombosis', rid: '40307' },  name: 'Massa renal sólida', area: 'Uro-oncologia · Rim',
       svg: us(kid() + '<path d="M180 70 Q225 75 225 110 Q222 150 180 150 Q160 130 165 100Z" fill="#888" stroke="#2a2a2a" stroke-width="5"/><circle cx="195" cy="110" r="7" fill="#151515"/>', lb(210, 58, 'deforma o contorno', 'middle') + lb(205, 170, 'halo e área cística', 'middle')),
       rec: 'Nódulo sólido iso ou hipoecoico, heterogêneo, que abaula o contorno renal; pode ter halo hipoecoico, áreas císticas ou necróticas e fluxo ao Doppler.',
       dif: 'Coluna de Bertin hipertrofiada (pseudotumor com a mesma ecogenicidade do córtex), lobulação fetal, cisto hemorrágico, AML pobre em gordura.',
@@ -127,7 +127,7 @@
       laudo: 'Formação sólida, heterogênea, predominantemente [isoecoica], no polo [inferior] do rim [esquerdo], medindo [x] cm, exofítica, com fluxo ao Doppler. Recomenda-se TC/RM com contraste.',
       src: [['EAU Guidelines: Renal cell carcinoma', 'https://uroweb.org/guidelines/renal-cell-carcinoma'], ['Radiopaedia: carcinoma de células renais (casos)', rp('renal cell carcinoma ultrasound')]] },
 
-    { id: 'u-calculo', tipo: 'us', name: 'Cálculo renal', area: 'Litíase',
+    { id: 'u-calculo', tipo: 'us', foto: { src: 'img/u-calculo.jpg', legenda: 'Cálculo no seio renal direito com artefato de cintilação (twinkling) ao Doppler colorido.', autor: 'Alexandra Stanislavsky', caso: 'https://radiopaedia.org/cases/nephrolithiasis-on-ultrasound-with-comet-tail-artifact-1', rid: '22177' },  name: 'Cálculo renal', area: 'Litíase',
       svg: us(kid() + '<circle cx="120" cy="108" r="9" fill="#fff"/><path d="M111 112 L129 112 L150 205 L90 205Z" fill="#000"/>', lb(140, 96, 'foco hiperecogênico') + lb(160, 190, 'sombra acústica')),
       rec: 'Foco hiperecogênico com sombra acústica posterior limpa e artefato de cintilação (“twinkling”) ao Doppler colorido.',
       dif: 'Calcificação vascular ou parenquimatosa, gás, papila calcificada, gordura do seio renal sem sombra.',
@@ -135,7 +135,7 @@
       laudo: 'Imagem hiperecogênica com sombra acústica posterior em grupo calicial [inferior] do rim [direito], medindo [x] cm, compatível com cálculo. Sem dilatação pielocalicial.',
       src: [['EAU Guidelines: Urolithiasis (diagnóstico por imagem)', 'https://uroweb.org/guidelines/urolithiasis'], ['Radiopaedia: litíase renal (casos)', rp('renal calculus ultrasound')]] },
 
-    { id: 'u-juv', tipo: 'us', name: 'Cálculo na junção ureterovesical', area: 'Litíase',
+    { id: 'u-juv', tipo: 'us', foto: { src: 'img/u-juv.jpg', legenda: 'Cálculo hiperecogênico na junção ureterovesical direita, visto através da bexiga cheia.', autor: 'Zuhoor Ud Din', caso: 'https://radiopaedia.org/cases/vesicoureteral-junction-calculus', rid: '147143' },  name: 'Cálculo na junção ureterovesical', area: 'Litíase',
       svg: us('<path d="M40 60 Q130 40 220 60 Q240 130 200 170 Q130 190 60 170 Q20 130 40 60Z" fill="#050505"/><path d="M215 150 Q235 120 250 70" stroke="#050505" stroke-width="16" fill="none"/><circle cx="210" cy="152" r="8" fill="#fff"/><path d="M203 158 L217 158 L232 215 L188 215Z" fill="#000"/>', lb(120, 115, 'bexiga', 'middle') + lb(200, 70, 'ureter distal dilatado', 'end') + lb(170, 200, 'cálculo com sombra', 'end')),
       rec: 'Foco hiperecogênico com sombra na junção ureterovesical, com ureter distal dilatado a montante. Ao Doppler colorido, o jato ureteral desse lado está ausente ou reduzido.',
       dif: 'Ureterocele (cisto de parede fina dentro da bexiga), flebólito (fora do trajeto do ureter), tumor ureteral.',
@@ -143,7 +143,7 @@
       laudo: 'Imagem hiperecogênica com sombra acústica posterior na junção ureterovesical [direita], medindo [x] cm, com ureter distal ectasiado ([x] mm) e jato ureteral ipsilateral ausente ao Doppler.',
       src: [['EAU Guidelines: Urolithiasis', 'https://uroweb.org/guidelines/urolithiasis'], ['Radiopaedia: cálculo na junção ureterovesical (casos)', rp('vesicoureteric junction calculus')]] },
 
-    { id: 'u-prostata', tipo: 'us', name: 'Volume prostático e protrusão intravesical', area: 'HPB e LUTS',
+    { id: 'u-prostata', tipo: 'us', foto: { src: 'img/u-prostata.jpg', legenda: 'Próstata aumentada fazendo protrusão na base da bexiga (paciente com dificuldade miccional).', autor: 'Dagnechew Degefu', caso: 'https://radiopaedia.org/cases/benign-prostatic-hyperplasia-7', rid: '166086' },  name: 'Volume prostático e protrusão intravesical', area: 'HPB e LUTS',
       svg: us('<path d="M30 40 Q130 20 230 40 Q245 100 215 130 Q130 150 45 130 Q15 100 30 40Z" fill="#050505"/><path d="M75 190 Q80 120 130 105 Q180 120 185 190Z" fill="#8c8c8c"/><path d="M130 105 v-0" /><line x1="130" y1="104" x2="130" y2="136" stroke="#ffd54a" stroke-width="2" stroke-dasharray="4 3"/><line x1="60" y1="136" x2="200" y2="136" stroke="#ffd54a" stroke-width="1.5"/>', lb(130, 70, 'bexiga', 'middle') + lb(140, 122, 'IPP') + lb(130, 175, 'próstata', 'middle')),
       rec: 'Volume pelo elipsoide: longitudinal × transverso × anteroposterior × 0,52 (via suprapúbica ou transretal). Protrusão intravesical (IPP): distância da ponta do lobo mediano até a base da bexiga, no corte sagital, com 100–200 mL na bexiga.',
       dif: 'Tumor vesical no colo (vascularizado, irregular), coágulo, cálculo.',
@@ -159,7 +159,7 @@
       laudo: 'Bexiga pós-miccional com volume residual estimado em [x] mL.',
       src: [['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts'], ['AUA White Paper: Chronic urinary retention (2016)', 'https://www.auanet.org/guidelines-and-quality/guidelines']] },
 
-    { id: 'u-torcao', tipo: 'us', name: 'Torção testicular', area: 'Trauma e urgências',
+    { id: 'u-torcao', tipo: 'us', foto: { src: 'img/u-torcao.jpg', legenda: 'Torção tardia à esquerda: testículo esquerdo heterogêneo e sem fluxo; direito com fluxo normal.', autor: 'Guilherme Pioli Resende', caso: 'https://radiopaedia.org/cases/testicular-torsion-40', rid: '83524' },  name: 'Torção testicular', area: 'Trauma e urgências',
       svg: us('<ellipse cx="140" cy="140" rx="70" ry="48" fill="#5f5f5f"/>' + Array.from({ length: 20 }, (_, k) => `<circle cx="${90 + (k * 41) % 100}" cy="${110 + (k * 17) % 60}" r="5" fill="#3d3d3d"/>`).join('') + '<path d="M60 70 q14 -10 24 2 q-10 14 4 22 q14 6 6 22 q-10 10 4 20" stroke="#c9c9c9" stroke-width="8" fill="none"/>', lb(25, 50, 'cordão torcido (redemoinho)') + lb(140, 205, 'heterogêneo, sem fluxo ao Doppler', 'middle')),
       rec: 'Testículo aumentado e heterogêneo, com fluxo ausente ou bem menor que o contralateral ao Doppler, cordão espermático em espiral (sinal do redemoinho) e testículo horizontalizado.',
       dif: 'Orquiepididimite (hiperfluxo), torção de apêndice testicular (ponto azul, fluxo testicular normal), trauma, hérnia encarcerada.',
@@ -167,7 +167,7 @@
       laudo: 'Testículo [esquerdo] aumentado, de ecotextura heterogênea, sem fluxo detectável ao Doppler colorido e espectral, com cordão espermático de aspecto espiralado (sinal do redemoinho). Contralateral com fluxo preservado. Achados compatíveis com torção testicular.',
       src: [['EAU Guidelines: Paediatric urology (escroto agudo)', 'https://uroweb.org/guidelines/paediatric-urology'], ['Radiopaedia: torção testicular (casos)', rp('testicular torsion')]] },
 
-    { id: 'u-varicocele', tipo: 'us', name: 'Varicocele', area: 'Andrologia e saúde sexual',
+    { id: 'u-varicocele', tipo: 'us', foto: { src: 'img/u-varicocele.jpg', legenda: 'Veias do plexo pampiniforme esquerdo dilatadas e tortuosas, com fluxo ao Doppler colorido.', autor: 'Salah Ibrahim Hanouneh', caso: 'https://radiopaedia.org/cases/varicocele-15', rid: '222043' },  name: 'Varicocele', area: 'Andrologia e saúde sexual',
       svg: us('<ellipse cx="140" cy="160" rx="62" ry="36" fill="#8a8a8a"/><path d="M60 60 q20 20 0 40 q-20 20 0 40 M95 50 q22 22 0 44 q-22 22 0 44 M130 55 q20 20 0 40 q-20 20 0 40 M165 50 q22 22 0 44" stroke="#050505" stroke-width="14" fill="none" stroke-linecap="round"/>', lb(200, 70, 'veias > 3 mm') + lb(200, 90, 'refluxo à Valsalva') + lb(140, 210, 'testículo', 'middle')),
       rec: 'Veias do plexo pampiniforme tortuosas e anecoicas, com calibre acima de 3 mm em pé, e refluxo venoso ao Doppler durante a manobra de Valsalva.',
       dif: 'Espermatocele e cistos do epidídimo (sem fluxo), hidrocele, hérnia inguinoescrotal.',
