@@ -19,7 +19,7 @@
       rec: 'Mucosa lisa, rosada e brilhante, com vasos finos visíveis. O trígono é mais avermelhado; a barra interureteral une os dois meatos, que têm forma de fenda e ejetam urina clara de forma intermitente.',
       dif: 'Mucosa normal pode parecer avermelhada com hiperdistensão ou após sondagem; não confundir com CIS.',
       cond: 'Sem conduta. Documente o exame completo: uretra, colo, trígono, meatos, paredes, cúpula (use a bolha de ar como referência) e a parede anterior.',
-      laudo: 'Uretra anterior e posterior de calibre e aspecto normais. Colo vesical sem obstrução. Bexiga de capacidade preservada, mucosa de aspecto habitual em todas as paredes, sem lesões vegetantes, cálculos ou divertículos. Meatos ureterais tópicos, com ejaculação de urina clara bilateralmente.',
+      laudo: ['Uretra anterior e posterior de calibre e aspecto normais.', 'Colo vesical sem sinais de obstrução.', 'Bexiga de capacidade preservada, com mucosa de aspecto habitual em todas as paredes.', 'Ausência de lesões vegetantes, cálculos ou divertículos.', 'Meatos ureterais tópicos, com ejaculação de urina clara bilateralmente.'],
       src: [['EAU Guidelines: Non-muscle-invasive bladder cancer (técnica de cistoscopia)', 'https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer']] },
 
     { id: 'c-trabeculada', tipo: 'cisto', name: 'Bexiga trabeculada com celas', area: 'HPB e LUTS',
@@ -27,7 +27,7 @@
       rec: 'Feixes musculares em relevo (colunas) que se cruzam como uma rede, com depressões entre eles (celas). Celas profundas evoluem para pseudodivertículos.',
       dif: 'Divertículo verdadeiro (colo bem definido, cavidade maior). Bexiga neurogênica (trabeculação intensa, “bexiga em pinheiro” na cistografia).',
       cond: 'Sinal de obstrução infravesical crônica ou disfunção neurogênica: correlacionar com IPSS, fluxometria, resíduo e, se necessário, urodinâmica.',
-      laudo: 'Bexiga com trabeculação [leve/moderada/acentuada] e celas difusas, sem lesões vegetantes ou cálculos.',
+      laudo: ['Uretra e colo vesical: [descrever].', 'Bexiga com trabeculação [leve/moderada/acentuada] e celas difusas.', 'Ausência de lesões vegetantes ou cálculos.', 'Meatos ureterais tópicos, com ejaculação de urina clara bilateralmente.'],
       src: [['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts']] },
 
     { id: 'c-papilifero', tipo: 'cisto', name: 'Tumor vesical papilífero', area: 'Uro-oncologia · Bexiga',
@@ -35,7 +35,7 @@
       rec: 'Lesão exofítica com frondes finas, digitiformes, que flutuam com a irrigação (aspecto de “alga” ou couve-flor), cada uma com um vaso central. Em geral tem base estreita (pediculada).',
       dif: 'Cistite polipoide ou bolhosa (edema sem vasos centrais), papiloma invertido, endometriose vesical.',
       cond: 'RTU completa com detrusor na amostra (EAU), registro em diagrama vesical (número, tamanho, local) e instilação única de quimioterápico pós-RTU nos casos de baixo risco presumido. Estratifique com os grupos EAU (aba Escores).',
-      laudo: 'Lesão vegetante papilífera, de aspecto pediculado, com cerca de [x] cm, na parede [lateral direita], a [x] cm do meato ureteral ipsilateral. Demais paredes sem lesões.',
+      laudo: ['Lesão vegetante papilífera, de aspecto pediculado, com cerca de [x] cm.', 'Localização: parede [lateral direita], a [x] cm do meato ureteral ipsilateral.', 'Demais paredes sem lesões.', 'Meatos ureterais livres, com ejaculação de urina clara bilateralmente.'],
       src: [['EAU Guidelines: Non-muscle-invasive bladder cancer', 'https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer']] },
 
     { id: 'c-solido', tipo: 'cisto', name: 'Tumor vesical sólido (séssil)', area: 'Uro-oncologia · Bexiga',
@@ -43,7 +43,7 @@
       rec: 'Massa de base larga, sem frondes, superfície irregular ou ulcerada, às vezes com necrose, fibrina ou calcificação; a mucosa ao redor fica edemaciada. Sugere doença músculo-invasiva.',
       dif: 'Cistite eosinofílica ou granulomatosa (pós-BCG), endometriose, invasão por tumor de órgão vizinho (próstata, colo, reto, colo uterino).',
       cond: 'RTU profunda com músculo detrusor (ou biópsias, se irressecável), exame bimanual sob anestesia, TC/RM de estadiamento (VI-RADS na RM) e discussão multidisciplinar.',
-      laudo: 'Lesão sólida séssil, de base larga, com cerca de [x] cm, na parede [posterior], com áreas de necrose na superfície e edema bolhoso da mucosa adjacente. Meatos ureterais [livres/encobertos].',
+      laudo: ['Lesão sólida séssil, de base larga, com cerca de [x] cm, na parede [posterior].', 'Superfície com áreas de necrose e edema bolhoso da mucosa adjacente.', 'Meatos ureterais [livres/encobertos pela lesão].', 'Demais paredes sem lesões.'],
       src: [['EAU Guidelines: Muscle-invasive and metastatic bladder cancer', 'https://uroweb.org/guidelines/muscle-invasive-and-metastatic-bladder-cancer']] },
 
     { id: 'c-cis', tipo: 'cisto', name: 'Carcinoma in situ (CIS)', area: 'Uro-oncologia · Bexiga',
@@ -51,7 +51,7 @@
       rec: 'Área plana, avermelhada, aveludada e mal delimitada, às vezes multifocal. Pode passar despercebida na luz branca; a luz azul (fotodinâmica) ou o NBI aumentam a detecção.',
       dif: 'Cistite (bacteriana, actínica, pós-BCG), trauma de sondagem, mucosa normal hiperemiada.',
       cond: 'Biópsias da área e mapeamento (biópsias aleatórias se citologia positiva sem lesão visível, incluindo uretra prostática). Citologia urinária. CIS é alto risco: BCG com manutenção.',
-      laudo: 'Área plana, eritematosa e aveludada de cerca de [x] cm na parede [ ], suspeita de carcinoma in situ. Realizadas biópsias a frio.',
+      laudo: ['Área plana, eritematosa e aveludada, com cerca de [x] cm, na parede [ ], suspeita de carcinoma in situ.', 'Demais paredes sem lesões vegetantes.', 'Realizadas biópsias a frio da área descrita [e biópsias aleatórias, se indicadas].'],
       src: [['EAU Guidelines: Non-muscle-invasive bladder cancer', 'https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer']] },
 
     { id: 'c-calculo', tipo: 'cisto', name: 'Cálculo vesical', area: 'Litíase',
@@ -59,7 +59,7 @@
       rec: 'Corpo amarelado a acastanhado, de superfície irregular ou lisa, que se move com a mudança de posição ou a irrigação, em geral no assoalho e trígono.',
       dif: 'Tumor calcificado ou incrustado (não se move, tem base), corpo estranho ou fio incrustado.',
       cond: 'Cistolitotripsia endoscópica (ou percutânea/aberta nos grandes) e tratamento da causa: obstrução infravesical, corpo estranho, bexiga neurogênica, divertículo.',
-      laudo: 'Cálculo vesical único, amarelado, com cerca de [x] cm, móvel no assoalho vesical. Próstata [obstrutiva]. Restante da mucosa sem lesões.',
+      laudo: ['Cálculo vesical único, amarelado, com cerca de [x] cm, móvel no assoalho vesical.', 'Próstata [obstrutiva/não obstrutiva].', 'Restante da mucosa vesical sem lesões.'],
       src: [['EAU Guidelines: Urolithiasis (cálculos vesicais)', 'https://uroweb.org/guidelines/urolithiasis']] },
 
     { id: 'c-diverticulo', tipo: 'cisto', name: 'Divertículo vesical', area: 'HPB e LUTS',
@@ -67,7 +67,7 @@
       rec: 'Orifício arredondado, de bordas lisas, que leva a uma cavidade sem trabeculação, muitas vezes ao lado do meato ureteral (divertículo de Hutch).',
       dif: 'Cela de trabeculação (rasa, sem colo definido), ureterocele, meato ectópico.',
       cond: 'Inspecione o interior sempre: tumor dentro de divertículo infiltra mais cedo, pois não há camada muscular. Avalie esvaziamento (resíduo, cistografia) e a causa obstrutiva.',
-      laudo: 'Divertículo vesical de colo amplo com cerca de [x] cm, na parede [lateral esquerda], justa-meatal, com interior de mucosa regular, sem lesões ou cálculos.',
+      laudo: ['Divertículo vesical de colo amplo, com cerca de [x] cm, na parede [lateral esquerda], justa-meatal.', 'Interior do divertículo com mucosa regular, sem lesões ou cálculos.', 'Restante da bexiga sem lesões.'],
       src: [['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts']] },
 
     { id: 'c-cistite', tipo: 'cisto', name: 'Cistite e edema bolhoso', area: 'Infecções',
@@ -75,7 +75,7 @@
       rec: 'Mucosa difusamente hiperemiada, edemaciada, com petéquias e perda do padrão vascular. Na cistite bolhosa surgem vesículas translúcidas (comum com sonda de demora ou fístula).',
       dif: 'CIS (área localizada, aveludada), cistite actínica (telangiectasias), cistite pós-BCG, tumor com edema perilesional.',
       cond: 'Na ITU ativa, adie a cistoscopia eletiva: urocultura e tratamento. Lesão persistente após tratamento deve ser biopsiada.',
-      laudo: 'Mucosa vesical difusamente hiperemiada e edemaciada, com petéquias e edema bolhoso em [trígono/parede posterior], de aspecto inflamatório. Sem lesões vegetantes.',
+      laudo: ['Mucosa vesical difusamente hiperemiada e edemaciada, com petéquias.', 'Edema bolhoso em [trígono/parede posterior], de aspecto inflamatório.', 'Ausência de lesões vegetantes.'],
       src: [['EAU Guidelines: Urological infections', 'https://uroweb.org/guidelines/urological-infections']] },
 
     { id: 'c-hunner', tipo: 'cisto', name: 'Lesão de Hunner', area: 'Uroginecologia e disfunção miccional',
@@ -83,7 +83,7 @@
       rec: 'Área avermelhada com vasos que convergem para uma cicatriz central esbranquiçada, às vezes com fibrina; fissura e sangra com a hidrodistensão.',
       dif: 'CIS (sempre biopsiar), cistite actínica, cistite tuberculosa.',
       cond: 'Fenótipo Hunner da síndrome da bexiga dolorosa: biópsia para excluir CIS e tratamento endoscópico (fulguração, ressecção ou injeção de triancinolona), que alivia a dor.',
-      laudo: 'Lesão eritematosa com cerca de [x] cm na parede [ ], com vasos convergentes para área cicatricial central esbranquiçada, compatível com lesão de Hunner. Após hidrodistensão, fissuras com sangramento. Capacidade sob anestesia: [x] mL.',
+      laudo: ['Lesão eritematosa com cerca de [x] cm na parede [ ], com vasos convergentes para área cicatricial central esbranquiçada, compatível com lesão de Hunner.', 'Após hidrodistensão, fissuras com sangramento.', 'Capacidade vesical sob anestesia: [x] mL.'],
       src: [['EAU Guidelines: Chronic pelvic pain (síndrome da bexiga dolorosa)', 'https://uroweb.org/guidelines/chronic-pelvic-pain'], ['AUA Guideline: Interstitial cystitis/bladder pain syndrome (2022)', 'https://www.auanet.org/guidelines-and-quality/guidelines']] },
 
     { id: 'c-prostata', tipo: 'cisto', name: 'Próstata obstrutiva (lobos laterais e mediano)', area: 'HPB e LUTS',
@@ -91,7 +91,7 @@
       rec: 'Lobos laterais que se encostam na linha média (“kissing lobes”), uretra prostática longa e lobo mediano elevando o colo vesical. Na bexiga, pode haver trabeculação associada.',
       dif: 'Contratura do colo vesical (anel fibrótico, próstata pequena), estenose de uretra, câncer de próstata invadindo a uretra.',
       cond: 'Cistoscopia não é obrigatória para indicar cirurgia de HPB, mas ajuda a escolher a técnica (lobo mediano, comprimento da uretra prostática). Correlacione com IPSS, fluxo, resíduo e volume.',
-      laudo: 'Uretra prostática com cerca de [x] cm, lobos laterais coaptantes e lobo mediano proeminente com protrusão intravesical. Bexiga com trabeculação [leve].',
+      laudo: ['Uretra prostática com cerca de [x] cm de extensão.', 'Lobos laterais coaptantes e lobo mediano proeminente, com protrusão intravesical.', 'Bexiga com trabeculação [leve], sem lesões vegetantes ou cálculos.'],
       src: [['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts']] },
 
     /* ---------------- ULTRASSOM ---------------- */
@@ -100,7 +100,7 @@
       rec: 'Sistema coletor anecoico dilatado, com cálices e pelve que se comunicam (padrão ramificado). Graduação SFU: 1 só pelve; 2 pelve e alguns cálices; 3 todos os cálices; 4 com afilamento do parênquima.',
       dif: 'Cistos parapiélicos (não se comunicam), pelve extrarrenal, gestação, bexiga muito cheia (reavaliar após urinar), refluxo vesicoureteral.',
       cond: 'Procure a causa: cálculo, estenose de JUP, tumor, compressão extrínseca; avalie ureter e bexiga. Com febre, é urgência (descompressão). Use a TC sem contraste para cálculo.',
-      laudo: 'Rim [direito] de dimensões [ ] cm, com dilatação pielocalicial [moderada] (grau [3] SFU) e parênquima de espessura preservada. Ureter proximal [dilatado/não caracterizado].',
+      laudo: ['Rim [direito] de dimensões [ ] cm, com dilatação pielocalicial [moderada] (grau [3] da SFU).', 'Parênquima de espessura preservada.', 'Ureter proximal [dilatado/não caracterizado].'],
       src: [['Fernbach SK et al. Pediatr Radiol 1993 (SFU)'], ['Radiopaedia: hidronefrose (casos)', rp('hydronephrosis')]] },
 
     { id: 'u-cisto', tipo: 'us', foto: { src: 'img/u-cisto.jpg', legenda: 'Cisto simples: anecoico, parede fina, reforço acústico posterior (achado incidental, Bosniak I).', autor: 'Farrukh Sultanov', caso: 'https://radiopaedia.org/cases/simple-renal-cyst-bosniak-i-1', rid: '212526' },  name: 'Cisto renal simples', area: 'Uro-oncologia · Rim',
@@ -108,7 +108,7 @@
       rec: 'Lesão redonda, anecoica, de paredes finas e lisas, sem septos ou nódulos, com reforço acústico posterior.',
       dif: 'Cisto complicado (ecos internos, septos, calcificação), hidronefrose localizada, cisto parapiélico, massa sólida hipoecoica.',
       cond: 'Cisto simples (Bosniak I/II) não precisa de seguimento. Qualquer septo espesso, nódulo ou fluxo ao Doppler pede TC/RM com contraste ou ultrassom com contraste (aba Escores: Bosniak).',
-      laudo: 'Formação cística simples no terço [superior] do rim [esquerdo], cortical, medindo [x] cm, anecoica, de paredes finas e regulares, com reforço acústico posterior (Bosniak I).',
+      laudo: ['Formação cística simples no terço [superior] do rim [esquerdo], cortical, medindo [x] cm.', 'Conteúdo anecoico, paredes finas e regulares, com reforço acústico posterior.', 'Classificação: Bosniak I.'],
       src: [['Silverman SG et al. Radiology 2019 (Bosniak 2019)'], ['Radiopaedia: cisto renal simples (casos)', rp('simple renal cyst')]] },
 
     { id: 'u-aml', tipo: 'us', foto: { src: 'img/u-aml.jpg', legenda: 'Nódulo renal hiperecogênico medido; angiomiolipoma confirmado em TC prévia.', autor: 'Naqibullah Foladi', caso: 'https://radiopaedia.org/cases/renal-angiomyolipomas', rid: '84089' },  name: 'Angiomiolipoma', area: 'Uro-oncologia · Rim',
@@ -116,7 +116,7 @@
       rec: 'Nódulo cortical bem delimitado, tão ecogênico quanto a gordura do seio renal, sem halo hipoecoico e sem componente cístico; pode ter discreta sombra acústica.',
       dif: 'Carcinoma de células renais hiperecogênico: cerca de um terço dos CCR pequenos são hiperecogênicos. Halo hipoecoico ou áreas císticas falam a favor de CCR.',
       cond: 'Confirme gordura macroscópica na TC sem contraste (densidade abaixo de −10 UH). Vigilância nos pequenos; acima de 4 cm, ou sintomáticos, considerar embolização ou nefrectomia parcial (risco de sangramento). Pense em esclerose tuberosa se múltiplos.',
-      laudo: 'Nódulo hiperecogênico, homogêneo e bem delimitado no terço [médio] do rim [direito], medindo [x] cm, sem halo hipoecoico, sugestivo de angiomiolipoma. Sugere-se confirmação por TC.',
+      laudo: ['Nódulo hiperecogênico, homogêneo e bem delimitado, no terço [médio] do rim [direito], medindo [x] cm.', 'Ausência de halo hipoecoico ou componente cístico.', 'Aspecto sugestivo de angiomiolipoma; sugere-se confirmação por TC.'],
       src: [['EAU Guidelines: Renal cell carcinoma (massas renais benignas)', 'https://uroweb.org/guidelines/renal-cell-carcinoma'], ['Radiopaedia: angiomiolipoma renal (casos)', rp('renal angiomyolipoma')]] },
 
     { id: 'u-massa', tipo: 'us', foto: { src: 'img/u-massa.jpg', legenda: 'Massa renal heterogênea em carcinoma de células renais avançado (com trombo tumoral na veia renal).', autor: 'Ian Bickle', caso: 'https://radiopaedia.org/cases/renal-cell-carcinoma-with-renal-vein-tumour-thrombosis', rid: '40307' },  name: 'Massa renal sólida', area: 'Uro-oncologia · Rim',
@@ -124,7 +124,7 @@
       rec: 'Nódulo sólido iso ou hipoecoico, heterogêneo, que abaula o contorno renal; pode ter halo hipoecoico, áreas císticas ou necróticas e fluxo ao Doppler.',
       dif: 'Coluna de Bertin hipertrofiada (pseudotumor com a mesma ecogenicidade do córtex), lobulação fetal, cisto hemorrágico, AML pobre em gordura.',
       cond: 'TC ou RM com contraste (fases corticomedular e nefrográfica), avaliar veia renal e cava, estadiamento torácico. Aba Escores: R.E.N.A.L. e PADUA.',
-      laudo: 'Formação sólida, heterogênea, predominantemente [isoecoica], no polo [inferior] do rim [esquerdo], medindo [x] cm, exofítica, com fluxo ao Doppler. Recomenda-se TC/RM com contraste.',
+      laudo: ['Formação sólida, heterogênea, predominantemente [isoecoica], no polo [inferior] do rim [esquerdo], medindo [x] cm.', 'Lesão exofítica, com fluxo ao Doppler.', 'Recomenda-se complementação com TC ou RM com contraste.'],
       src: [['EAU Guidelines: Renal cell carcinoma', 'https://uroweb.org/guidelines/renal-cell-carcinoma'], ['Radiopaedia: carcinoma de células renais (casos)', rp('renal cell carcinoma ultrasound')]] },
 
     { id: 'u-calculo', tipo: 'us', foto: { src: 'img/u-calculo.jpg', legenda: 'Cálculo no seio renal direito com artefato de cintilação (twinkling) ao Doppler colorido.', autor: 'Alexandra Stanislavsky', caso: 'https://radiopaedia.org/cases/nephrolithiasis-on-ultrasound-with-comet-tail-artifact-1', rid: '22177' },  name: 'Cálculo renal', area: 'Litíase',
@@ -132,7 +132,7 @@
       rec: 'Foco hiperecogênico com sombra acústica posterior limpa e artefato de cintilação (“twinkling”) ao Doppler colorido.',
       dif: 'Calcificação vascular ou parenquimatosa, gás, papila calcificada, gordura do seio renal sem sombra.',
       cond: 'O ultrassom é bom para gestantes, crianças e seguimento, mas perde cálculos pequenos e superestima o tamanho. Para planejamento, TC sem contraste de baixa dose (aba Escores: S.T.O.N.E., Guy, RUSS).',
-      laudo: 'Imagem hiperecogênica com sombra acústica posterior em grupo calicial [inferior] do rim [direito], medindo [x] cm, compatível com cálculo. Sem dilatação pielocalicial.',
+      laudo: ['Imagem hiperecogênica com sombra acústica posterior em grupo calicial [inferior] do rim [direito], medindo [x] cm, compatível com cálculo.', 'Artefato de cintilação ao Doppler colorido [presente/ausente].', 'Sem dilatação pielocalicial.'],
       src: [['EAU Guidelines: Urolithiasis (diagnóstico por imagem)', 'https://uroweb.org/guidelines/urolithiasis'], ['Radiopaedia: litíase renal (casos)', rp('renal calculus ultrasound')]] },
 
     { id: 'u-juv', tipo: 'us', foto: { src: 'img/u-juv.jpg', legenda: 'Cálculo hiperecogênico na junção ureterovesical direita, visto através da bexiga cheia.', autor: 'Zuhoor Ud Din', caso: 'https://radiopaedia.org/cases/vesicoureteral-junction-calculus', rid: '147143' },  name: 'Cálculo na junção ureterovesical', area: 'Litíase',
@@ -140,7 +140,7 @@
       rec: 'Foco hiperecogênico com sombra na junção ureterovesical, com ureter distal dilatado a montante. Ao Doppler colorido, o jato ureteral desse lado está ausente ou reduzido.',
       dif: 'Ureterocele (cisto de parede fina dentro da bexiga), flebólito (fora do trajeto do ureter), tumor ureteral.',
       cond: 'Analgesia (AINE) e terapia expulsiva com alfabloqueador para cálculo distal acima de 5 mm. Febre, rim único, IRA ou dor refratária indicam descompressão ou tratamento ativo (aba Escores: dor na cólica renal).',
-      laudo: 'Imagem hiperecogênica com sombra acústica posterior na junção ureterovesical [direita], medindo [x] cm, com ureter distal ectasiado ([x] mm) e jato ureteral ipsilateral ausente ao Doppler.',
+      laudo: ['Imagem hiperecogênica com sombra acústica posterior na junção ureterovesical [direita], medindo [x] cm.', 'Ureter distal ectasiado, com [x] mm de calibre.', 'Jato ureteral ipsilateral ausente ao Doppler colorido.'],
       src: [['EAU Guidelines: Urolithiasis', 'https://uroweb.org/guidelines/urolithiasis'], ['Radiopaedia: cálculo na junção ureterovesical (casos)', rp('vesicoureteric junction calculus')]] },
 
     { id: 'u-prostata', tipo: 'us', foto: { src: 'img/u-prostata.jpg', legenda: 'Próstata aumentada fazendo protrusão na base da bexiga (paciente com dificuldade miccional).', autor: 'Dagnechew Degefu', caso: 'https://radiopaedia.org/cases/benign-prostatic-hyperplasia-7', rid: '166086' },  name: 'Volume prostático e protrusão intravesical', area: 'HPB e LUTS',
@@ -148,7 +148,7 @@
       rec: 'Volume pelo elipsoide: longitudinal × transverso × anteroposterior × 0,52 (via suprapúbica ou transretal). Protrusão intravesical (IPP): distância da ponta do lobo mediano até a base da bexiga, no corte sagital, com 100–200 mL na bexiga.',
       dif: 'Tumor vesical no colo (vascularizado, irregular), coágulo, cálculo.',
       cond: 'IPP grau 1 < 5 mm, grau 2 5–10 mm, grau 3 > 10 mm. IPP > 10 mm prediz obstrução infravesical e pior resposta a alfabloqueador. O volume orienta a técnica cirúrgica e a densidade do PSA (aba Escores).',
-      laudo: 'Próstata de contornos regulares, ecotextura heterogênea, medindo [L] × [T] × [AP] cm, volume estimado de [x] mL, com protrusão intravesical do lobo mediano de [x] mm.',
+      laudo: ['Próstata de contornos regulares e ecotextura heterogênea.', 'Medidas: [L] × [T] × [AP] cm, com volume estimado de [x] mL.', 'Protrusão intravesical do lobo mediano de [x] mm (grau [ ]).'],
       src: [['Nose H et al. J Urol 2005 (IPP)'], ['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts']] },
 
     { id: 'u-residuo', tipo: 'us', name: 'Resíduo pós-miccional', area: 'HPB e LUTS',
@@ -156,7 +156,7 @@
       rec: 'Bexiga medida logo após a micção (de preferência em até 10 minutos), em dois planos: volume = transverso × anteroposterior × longitudinal × 0,52.',
       dif: 'Ascite, cisto ovariano ou pélvico, divertículo (medir separadamente), linfocele.',
       cond: 'Resíduo acima de cerca de 100 mL é em geral considerado significativo e deve ser repetido (varia entre medidas). Acima de 300 mL de forma persistente caracteriza retenção crônica (AUA). Avalie hidronefrose e função renal.',
-      laudo: 'Bexiga pós-miccional com volume residual estimado em [x] mL.',
+      laudo: ['Bexiga pós-miccional com volume residual estimado em [x] mL.', 'Paredes vesicais [regulares/espessadas], sem lesões identificáveis.'],
       src: [['EAU Guidelines: Management of non-neurogenic male LUTS', 'https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts'], ['AUA White Paper: Chronic urinary retention (2016)', 'https://www.auanet.org/guidelines-and-quality/guidelines']] },
 
     { id: 'u-torcao', tipo: 'us', foto: { src: 'img/u-torcao.jpg', legenda: 'Torção tardia à esquerda: testículo esquerdo heterogêneo e sem fluxo; direito com fluxo normal.', autor: 'Guilherme Pioli Resende', caso: 'https://radiopaedia.org/cases/testicular-torsion-40', rid: '83524' },  name: 'Torção testicular', area: 'Trauma e urgências',
@@ -164,7 +164,7 @@
       rec: 'Testículo aumentado e heterogêneo, com fluxo ausente ou bem menor que o contralateral ao Doppler, cordão espermático em espiral (sinal do redemoinho) e testículo horizontalizado.',
       dif: 'Orquiepididimite (hiperfluxo), torção de apêndice testicular (ponto azul, fluxo testicular normal), trauma, hérnia encarcerada.',
       cond: 'Emergência: exploração cirúrgica imediata com destorção e orquidopexia bilateral. Com clínica típica, não atrase a cirurgia pelo exame; o salvamento cai muito após 6 horas.',
-      laudo: 'Testículo [esquerdo] aumentado, de ecotextura heterogênea, sem fluxo detectável ao Doppler colorido e espectral, com cordão espermático de aspecto espiralado (sinal do redemoinho). Contralateral com fluxo preservado. Achados compatíveis com torção testicular.',
+      laudo: ['Testículo [esquerdo] aumentado, de ecotextura heterogênea.', 'Ausência de fluxo detectável ao Doppler colorido e espectral.', 'Cordão espermático de aspecto espiralado (sinal do redemoinho).', 'Testículo contralateral com fluxo preservado.', 'Achados compatíveis com torção testicular.'],
       src: [['EAU Guidelines: Paediatric urology (escroto agudo)', 'https://uroweb.org/guidelines/paediatric-urology'], ['Radiopaedia: torção testicular (casos)', rp('testicular torsion')]] },
 
     { id: 'u-varicocele', tipo: 'us', foto: { src: 'img/u-varicocele.jpg', legenda: 'Veias do plexo pampiniforme esquerdo dilatadas e tortuosas, com fluxo ao Doppler colorido.', autor: 'Salah Ibrahim Hanouneh', caso: 'https://radiopaedia.org/cases/varicocele-15', rid: '222043' },  name: 'Varicocele', area: 'Andrologia e saúde sexual',
@@ -172,7 +172,7 @@
       rec: 'Veias do plexo pampiniforme tortuosas e anecoicas, com calibre acima de 3 mm em pé, e refluxo venoso ao Doppler durante a manobra de Valsalva.',
       dif: 'Espermatocele e cistos do epidídimo (sem fluxo), hidrocele, hérnia inguinoescrotal.',
       cond: 'A EAU indica tratamento em varicocele clínica (palpável) com alteração seminal e infertilidade, e em adolescentes com assimetria testicular progressiva. Varicocele apenas ultrassonográfica (subclínica) não tem indicação de correção. Varicocele à direita isolada ou que não esvazia deitado: investigar massa retroperitoneal.',
-      laudo: 'Plexo pampiniforme [esquerdo] com veias ectasiadas, calibre máximo de [x] mm em ortostatismo, com refluxo venoso à manobra de Valsalva, compatível com varicocele. Testículos de volumes [x] e [x] mL.',
+      laudo: ['Plexo pampiniforme [esquerdo] com veias ectasiadas, calibre máximo de [x] mm em ortostatismo.', 'Refluxo venoso à manobra de Valsalva, compatível com varicocele.', 'Testículos de volumes [x] mL (direito) e [x] mL (esquerdo).'],
       src: [['EAU Guidelines: Sexual and reproductive health (varicocele)', 'https://uroweb.org/guidelines/sexual-and-reproductive-health'], ['Radiopaedia: varicocele (casos)', rp('varicocele')]] }
   ];
   G.URO_ATLAS = A;

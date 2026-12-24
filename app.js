@@ -101,7 +101,7 @@
       else body = `<div class="grid">${list.map(card).join('')}</div>`;
       h += `<section class="ar" id="area-${a.id}"><h2 class="bd" style="background:${a.color}">${esc(a.name.toUpperCase())}</h2>${body}</section>`;
     }
-    const ah = q ? AT.filter(x => q.split(/\s+/).every(w => norm(x.name + ' ' + x.area + ' ' + (x.tipo === 'us' ? 'ultrassom ultrassonografia usg' : 'cistoscopia') + ' ' + x.rec).includes(w))) : [];
+    const ah = q ? AT.filter(x => q.split(/\s+/).every(w => norm(x.name + ' ' + x.area + ' ' + (x.tipo === 'us' ? 'ultrassom ultrassonografia usg' : 'cistoscopia') + ' ' + x.rec + ' ' + x.laudo.join(' ')).includes(w))) : [];
     if (ah.length) h += `<section class="ar"><h2 class="bd" style="background:#d7f0ff">ATLAS</h2><div class="grid">${ah.map(acard).join('')}</div></section>`;
     if (!n && !ah.length) h += `<p class="empty">Nada encontrado para “${esc(st.q)}”. Peça para incluir.</p>`;
     $('#list').innerHTML = h;
@@ -226,11 +226,11 @@
         <div><dt>Como reconhecer</dt><dd>${esc(x.rec)}</dd></div>
         <div><dt>Diagnóstico diferencial</dt><dd>${esc(x.dif)}</dd></div>
         <div><dt>Conduta</dt><dd>${esc(x.cond)}</dd></div></dl>
-        <div class="lau"><b>Modelo de laudo</b><p id="laudo">${esc(x.laudo)}</p><button type="button" class="cp" id="copyl">Copiar laudo</button></div>
+        <div class="lau"><b>Modelo de laudo</b><ul id="laudo">${x.laudo.map(l => `<li>${esc(l)}</li>`).join('')}</ul><button type="button" class="cp" id="copyl">Copiar laudo</button></div>
         <div class="src"><b>Referências</b><ul>${x.src.map(r => `<li>${r[1] ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>` : esc(r[0])}</li>`).join('')}</ul></div>
       </aside></div></div>`;
     $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
-    $('#copyl').onclick = e => navigator.clipboard?.writeText(x.laudo).then(() => { e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar laudo', 1500); }).catch(() => { e.target.textContent = 'Cópia bloqueada: selecione o texto'; });
+    $('#copyl').onclick = e => navigator.clipboard?.writeText(x.laudo.map(l => '• ' + l).join('\n')).then(() => { e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar laudo', 1500); }).catch(() => { e.target.textContent = 'Cópia bloqueada: selecione o texto'; });
   }
 
   function route() {
