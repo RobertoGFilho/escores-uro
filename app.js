@@ -101,7 +101,9 @@
       else body = `<div class="grid">${list.map(card).join('')}</div>`;
       h += `<section class="ar" id="area-${a.id}"><h2 class="bd" style="background:${a.color}">${esc(a.name.toUpperCase())}</h2>${body}</section>`;
     }
-    if (!n) h += `<p class="empty">Nenhum escore encontrado para “${esc(st.q)}”. Peça para incluí-lo.</p>`;
+    const ah = q ? AT.filter(x => q.split(/\s+/).every(w => norm(x.name + ' ' + x.area + ' ' + (x.tipo === 'us' ? 'ultrassom ultrassonografia usg' : 'cistoscopia') + ' ' + x.rec).includes(w))) : [];
+    if (ah.length) h += `<section class="ar"><h2 class="bd" style="background:#d7f0ff">ATLAS</h2><div class="grid">${ah.map(acard).join('')}</div></section>`;
+    if (!n && !ah.length) h += `<p class="empty">Nada encontrado para “${esc(st.q)}”. Peça para incluir.</p>`;
     $('#list').innerHTML = h;
     $('#count').textContent = q ? n + ' de ' + S.length + ' escores' : S.length + ' escores e classificações';
   }
@@ -134,6 +136,7 @@
             ${s.link ? '' : '<div class="res" id="res" aria-live="polite"></div>'}
             ${bands}
             ${s.note ? `<div class="box"><b>Atenção</b><p>${esc(s.note)}</p></div>` : ''}
+            <a class="sb" href="${DOC}" target="_blank" rel="noopener">Abrir ${a.id === 'periop' ? 'o Segundo Cérebro' : 'a área ' + esc((s.sub ? a.name + ' · ' + s.sub : a.name)) + ' no Segundo Cérebro'} ↗</a>
             <div class="src"><b>Fontes</b><ul>${s.src.map(r => `<li>${r[1] ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>` : esc(r[0])}</li>`).join('')}</ul></div>
           </aside>
         </div>
@@ -158,7 +161,7 @@
       mini.className = 'mini'; mini.innerHTML = `<span>${esc(r ? r.msg : '')}</span>`;
       document.querySelectorAll('.bt tr').forEach(t => t.classList.remove('on')); return;
     }
-    const l = LV[r.lvl ?? 0];
+    const l = r.lvl === -1 ? 'neu' : LV[r.lvl ?? 0];
     res.className = 'res ' + l;
     res.innerHTML = `<div class="sc0"><span class="big">${esc(r.score)}</span>${r.of ? `<span class="of">/ ${esc(r.of)}</span>` : ''}${r.unit ? `<span class="of">${esc(r.unit)}</span>` : ''}</div><p class="lb">${esc(r.label)}</p>
       ${r.rows ? `<dl>${r.rows.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>` : ''}
@@ -199,8 +202,42 @@
   $('#q').addEventListener('input', e => { st.q = e.target.value; home(); });
   $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const a = document.querySelector('#list .sc'); if (a) location.hash = a.getAttribute('href'); } });
 
+  /* ---------- atlas ---------- */
+  const AT = window.URO_ATLAS || [];
+  const DOC = 'https://claude.ai/artifact/DkYiC9dJa8DfHwSMgoKDu1';
+  const TIPOS = [['cisto', 'CISTOSCOPIA', '#e4deff'], ['us', 'ULTRASSONOGRAFIA', '#cce3fd']];
+  const acard = x => `<a class="sc ac" href="#atlas-${x.id}"><span class="th">${x.svg}</span><span><span class="nm">${esc(x.name)}</span><span class="ds">${esc((x.tipo === 'us' ? 'Ultrassom · ' : 'Cistoscopia · ') + x.area)}</span></span></a>`;
+  function atlasList() {
+    cur = null; document.title = 'Atlas · Escores em Urologia';
+    $('#view').innerHTML = `<div class="vw" style="padding-bottom:12px"><div class="top"><a href="#" class="bk" id="back">← Escores</a></div>
+      <h1>Atlas de cistoscopia e ultrassom</h1><p class="lead">Piloto com ${AT.length} achados. Cada um traz esquema, como reconhecer, diferenciais, conduta e frase pronta para o laudo. Os desenhos são esquemas ilustrativos, não imagens de pacientes.</p></div>
+      ${TIPOS.map(([t, nm, c]) => `<section class="ar"><h2 class="bd" style="background:${c}">${nm}</h2><div class="grid">${AT.filter(x => x.tipo === t).map(acard).join('')}</div></section>`).join('')}`;
+    $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
+  }
+  function atlasItem(x) {
+    cur = null; document.title = x.name + ' · Atlas';
+    const T = TIPOS.find(t => t[0] === x.tipo);
+    const foto = x.foto ? `<figure><img src="${esc(x.foto.src)}" alt="${esc(x.name)}"><figcaption>${esc(x.foto.credito)} · <a href="${esc(x.foto.url)}" target="_blank" rel="noopener">${esc(x.foto.licenca)}</a></figcaption></figure>` : '';
+    $('#view').innerHTML = `<h2 class="bd" style="background:${T[2]}">ATLAS · ${T[1]}</h2>
+      <div class="vw"><div class="top"><a href="#atlas" class="bk">← Atlas</a></div>
+      <h1>${esc(x.name)}</h1><p class="lead">${esc(x.area)}</p>
+      <div class="cols"><div class="fm"><figure class="big">${x.svg}<figcaption>Esquema ilustrativo (não é imagem de paciente).</figcaption></figure>${foto}</div>
+      <aside class="rs"><dl class="at">
+        <div><dt>Como reconhecer</dt><dd>${esc(x.rec)}</dd></div>
+        <div><dt>Diagnóstico diferencial</dt><dd>${esc(x.dif)}</dd></div>
+        <div><dt>Conduta</dt><dd>${esc(x.cond)}</dd></div></dl>
+        <div class="lau"><b>Modelo de laudo</b><p id="laudo">${esc(x.laudo)}</p><button type="button" class="cp" id="copyl">Copiar laudo</button></div>
+        <div class="src"><b>Referências</b><ul>${x.src.map(r => `<li>${r[1] ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>` : esc(r[0])}</li>`).join('')}</ul></div>
+      </aside></div></div>`;
+    $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
+    $('#copyl').onclick = e => navigator.clipboard?.writeText(x.laudo).then(() => { e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar laudo', 1500); }).catch(() => { e.target.textContent = 'Cópia bloqueada: selecione o texto'; });
+  }
+
   function route() {
-    const id = location.hash.slice(1), s = S.find(x => x.id === id);
+    const hs = location.hash.slice(1);
+    if (hs === 'atlas') return atlasList();
+    if (hs.startsWith('atlas-')) { const x = AT.find(a => a.id === hs.slice(6)); if (x) return atlasItem(x); }
+    const s = S.find(x => x.id === hs);
     if (s) open(s);
     else { cur = null; document.title = 'Escores em Urologia'; $('#view').hidden = true; $('#home').hidden = false; home(); }
   }

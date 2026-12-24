@@ -948,6 +948,161 @@
     src: [['Inker LA et al. N Engl J Med 2021;385:1737 (CKD-EPI 2021)'], ['Cockcroft DW, Gault MH. Nephron 1976;16:31'], ['Schwartz GJ et al. J Am Soc Nephrol 2009;20:629'], ['KDIGO 2024 Clinical Practice Guideline for CKD', 'https://kdigo.org/guidelines/ckd-evaluation-and-management/'], ['ESUR Contrast Media Guidelines', 'https://www.esur.org/esur-guidelines-on-contrast-agents/'], ['Galsky MD et al. J Clin Oncol 2011;29:2432 (inelegibilidade à cisplatina)']]
   });
 
+  const GUIDE0 = {};
+  /* ======================= NOVOS (v4) ======================= */
+  S.push({
+    id: 'diario', area: 'hpb', name: 'Diário miccional e noctúria', short: 'Poliúria global, poliúria noturna (NPi) e capacidade vesical noturna (NBCi) a partir do diário miccional',
+    tags: 'diario miccional frequencia volume nocturia noctúria poliuria noturna npi nbci capacidade vesical noturna',
+    fields: [
+      n('age', 'Idade', 'anos'), n('peso', 'Peso', 'kg'),
+      h('Médias do diário (dias completos)'),
+      n('v24', 'Volume urinado em 24 h', 'mL'),
+      n('vn', 'Volume noturno (micções após deitar + 1ª micção ao acordar)', 'mL'),
+      n('mvv', 'Maior volume urinado em uma micção', 'mL'),
+      n('nd', 'Micções durante o dia (acordado)', 'nº'),
+      n('nn', 'Micções à noite (acordou para urinar; não conte a 1ª da manhã)', 'nº')
+    ],
+    calc(v) {
+      const ids = ['age', 'v24', 'vn', 'mvv', 'nn']; if (miss(v, ids)) return need(v, ids);
+      const age = +v.age, v24 = +v.v24, vn = +v.vn, mvv = +v.mvv, nn = +v.nn;
+      if (!(v24 > 0 && mvv > 0)) return { inc: true, msg: 'Verifique os volumes' };
+      const npi = vn / v24, lim = age > 65 ? 0.33 : 0.20;
+      const ni = vn / mvv, pnv = ni - 1, nbci = nn - pnv;
+      const polyG = has(v.peso) ? v24 > 40 * +v.peso : v24 > 3000;
+      const polyN = npi > lim, lowCap = nbci > 0 && nn >= 1;
+      const causes = [polyG && 'poliúria global', polyN && 'poliúria noturna', lowCap && 'capacidade vesical noturna reduzida'].filter(Boolean);
+      const rows = [
+        ['Poliúria global', (polyG ? 'Sim' : 'Não') + ' (' + fmt(v24) + ' mL/24 h' + (has(v.peso) ? '; limite 40 mL/kg = ' + fmt(40 * +v.peso) + ' mL' : '; limite usado 3.000 mL, informe o peso') + ')'],
+        ['Índice de poliúria noturna (NPi)', fmt(npi * 100) + '% (limite ' + (age > 65 ? '33% acima de 65 anos' : '20% em jovens') + ')'],
+        ['Índice de noctúria (Ni)', fmt(ni, 2) + (ni > 1.5 ? ' (> 1,5: a urina noturna excede a capacidade)' : '')],
+        ['NBCi (capacidade vesical noturna)', fmt(nbci, 2) + (lowCap ? ' (> 0: capacidade noturna reduzida)' : '')]
+      ];
+      if (has(v.nd)) rows.push(['Frequência diurna', v.nd + ' micções' + (+v.nd > 8 ? ' (aumentada: > 8)' : '')]);
+      const label = !causes.length ? (nn >= 2 ? 'Noctúria sem causa clara no diário' : 'Sem poliúria nem noctúria relevante') : (causes.length > 1 ? 'Noctúria mista: ' : 'Noctúria por ') + causes.join(' + ');
+      return { score: nn, unit: 'micções/noite', label, lvl: nn >= 2 ? 2 : nn === 1 ? 1 : 0, rows, copy: 'Diário miccional: ' + fmt(v24) + ' mL/24 h, NPi ' + fmt(npi * 100) + '%, ' + nn + ' micção(ões)/noite, NBCi ' + fmt(nbci, 2) + '. ' + label + '.' };
+    },
+    note: 'Noctúria clinicamente relevante costuma ser ≥ 2 micções por noite. Poliúria noturna pede avaliação de insuficiência cardíaca, edema, apneia do sono, ingestão hídrica noturna e diuréticos; desmopressina só após afastar contraindicações (hiponatremia, risco em idosos). Capacidade noturna reduzida aponta para bexiga hiperativa ou obstrução.',
+    src: [['van Kerrebroeck P et al. Neurourol Urodyn 2002;21:179 (terminologia ICS da noctúria)'], ['Weiss JP, Blaivas JG. J Urol 2000;163:5 (índices Ni, NPi, NBCi)'], ['EAU Guidelines: Management of non-neurogenic male LUTS (diário miccional e noctúria)', URO.luts]]
+  });
+
+  const PROB = [['Nenhum problema', 100], ['Problema muito pequeno', 75], ['Problema pequeno', 50], ['Problema moderado', 25], ['Problema grande', 0]];
+  const RATE = [['Muito ruim ou nenhuma', 0], ['Ruim', 25], ['Regular', 50], ['Boa', 75], ['Muito boa', 100]];
+  S.push({
+    id: 'epic26', area: 'onco', sub: 'Próstata', name: 'EPIC-26', short: 'Qualidade de vida após tratamento do câncer de próstata: incontinência, sintomas irritativos, intestino, sexual e hormonal (0–100)',
+    tags: 'epic 26 epic-26 qualidade de vida prostatectomia radioterapia incontinencia funcao sexual intestinal hormonal',
+    intro: 'Últimas 4 semanas. Escore de 0 a 100 em cada domínio: quanto maior, melhor a função.',
+    fields: [
+      h('Função urinária'),
+      q('u1', '1. Com que frequência perdeu urina?', [['Mais de 1 vez por dia', 0], ['Cerca de 1 vez por dia', 25], ['Mais de 1 vez por semana', 50], ['Cerca de 1 vez por semana', 75], ['Raramente ou nunca', 100]]),
+      q('u2', '2. Qual descreve melhor seu controle urinário?', [['Nenhum controle', 0], ['Gotejamento frequente', 33], ['Gotejamento ocasional', 67], ['Controle total', 100]]),
+      q('u3', '3. Quantos absorventes ou fraldas usou por dia, em geral?', [['Nenhum', 100], ['1 por dia', 67], ['2 por dia', 33], ['3 ou mais por dia', 0]]),
+      q('u4a', '4a. Quanto é um problema: gotejamento ou perda de urina', PROB),
+      q('u4b', '4b. Dor ou ardor para urinar', PROB),
+      q('u4c', '4c. Sangramento ao urinar', PROB),
+      q('u4d', '4d. Jato fraco ou esvaziamento incompleto', PROB),
+      q('u4e', '4e. Necessidade de urinar com frequência durante o dia', PROB),
+      q('u5', '5. No geral, quanto sua função urinária tem sido um problema?', PROB),
+      h('Função intestinal'),
+      q('i6a', '6a. Urgência para evacuar', PROB), q('i6b', '6b. Aumento da frequência das evacuações', PROB), q('i6c', '6c. Perda de controle das fezes', PROB), q('i6d', '6d. Fezes com sangue', PROB), q('i6e', '6e. Dor abdominal, pélvica ou retal', PROB),
+      q('i7', '7. No geral, quanto seu hábito intestinal tem sido um problema?', PROB),
+      h('Função sexual'),
+      q('s8a', '8a. Como avalia sua capacidade de ter ereção?', RATE),
+      q('s8b', '8b. Como avalia sua capacidade de atingir o orgasmo?', RATE),
+      q('s9', '9. Qualidade habitual das ereções', [['Nenhuma ereção', 0], ['Não firme o bastante para qualquer atividade sexual', 33], ['Firme o bastante só para masturbação e preliminares', 67], ['Firme o bastante para relação sexual', 100]]),
+      q('s10', '10. Frequência das ereções quando desejou', [['Nunca tive ereção quando quis', 0], ['Menos da metade das vezes', 25], ['Cerca de metade das vezes', 50], ['Mais da metade das vezes', 75], ['Sempre que quis', 100]]),
+      q('s11', '11. No geral, como avalia sua capacidade de função sexual?', RATE),
+      q('s12', '12. No geral, quanto sua função sexual tem sido um problema?', PROB),
+      h('Função hormonal'),
+      q('h13a', '13a. Ondas de calor', PROB), q('h13b', '13b. Sensibilidade ou aumento das mamas', PROB), q('h13c', '13c. Sentir-se deprimido', PROB), q('h13d', '13d. Falta de energia', PROB), q('h13e', '13e. Mudança de peso corporal', PROB)
+    ],
+    calc(v) {
+      const D = [['Incontinência urinária', ['u1', 'u2', 'u3', 'u4a'], 'inc'], ['Irritativo/obstrutivo urinário', ['u4b', 'u4c', 'u4d', 'u4e'], 'irr'], ['Intestinal', ['i6a', 'i6b', 'i6c', 'i6d', 'i6e', 'i7'], 'int'], ['Sexual', ['s8a', 's8b', 's9', 's10', 's11', 's12'], 'sex'], ['Hormonal', ['h13a', 'h13b', 'h13c', 'h13d', 'h13e'], 'hor']];
+      const res = D.map(([nm, ids]) => { const s = sum(v, ids); return [nm, s === null ? null : s / ids.length]; });
+      const done = res.filter(r => r[1] !== null);
+      if (!done.length) return { inc: true, msg: 'Responda todos os itens de pelo menos um domínio' };
+      const main = done[0];
+      const rows = res.map(r => [r[0], r[1] === null ? 'incompleto' : fmt(r[1]) + ' / 100']);
+      const low = Math.min(...done.map(r => r[1]));
+      return { score: fmt(main[1]), of: 100, label: main[0] + (done.length > 1 ? ' · pior domínio ' + fmt(low) : ''), lvl: -1, rows, copy: 'EPIC-26: ' + rows.map(r => r[0] + ' ' + r[1]).join('; ') + '.' };
+    },
+    note: 'Não há pontos de corte: compare com o basal do paciente. Diferenças mínimas importantes: incontinência 6–9, irritativo 5–7, intestinal 4–6, sexual 10–12, hormonal 4–6 pontos. Tradução livre para uso clínico; em pesquisa, use a versão validada em português.',
+    src: [['Szymanski KM et al. Urology 2010;76:1245 (EPIC-26)'], ['Skolarus TA et al. Urology 2015;85:101 (diferenças mínimas importantes)'], ['EAU Guidelines: Prostate cancer (qualidade de vida)', URO.pca]]
+  });
+
+  S.push({
+    id: 'imdc', area: 'onco', sub: 'Rim', name: 'IMDC (Heng)', short: 'Risco do carcinoma de células renais metastático para escolher a terapia sistêmica de 1ª linha',
+    tags: 'imdc heng carcinoma renal metastatico risco favoravel intermediario ruim terapia sistemica',
+    fields: [
+      c('kps', 'Karnofsky < 80%'), c('tempo', 'Menos de 1 ano entre o diagnóstico e o início da terapia sistêmica'),
+      c('hb', 'Hemoglobina abaixo do limite inferior normal'), c('ca', 'Cálcio corrigido acima do limite superior (Ca + 0,8 × (4 − albumina))'),
+      c('neu', 'Neutrófilos acima do limite superior'), c('pla', 'Plaquetas acima do limite superior')
+    ],
+    bands: [[0, 0, 'Risco favorável', 0], [1, 2, 'Risco intermediário', 2], [3, 6, 'Risco ruim', 4]],
+    calc(v) {
+      const t = ['kps', 'tempo', 'hb', 'ca', 'neu', 'pla'].filter(k => v[k]).length, b = band(t, this.bands);
+      const os = ['≈ 43 meses', '≈ 22,5 meses', '≈ 7,8 meses'][t === 0 ? 0 : t <= 2 ? 1 : 2];
+      const tx = t === 0 ? 'Combinação com imunoterapia (pembrolizumabe + axitinibe ou lenvatinibe, nivolumabe + cabozantinibe); em casos selecionados, TKI isolado ou vigilância.' : 'Combinação com imunoterapia: nivolumabe + ipilimumabe ou imunoterapia + TKI (pembrolizumabe + axitinibe ou lenvatinibe, nivolumabe + cabozantinibe).';
+      return { score: t, of: 6, label: b[2], lvl: b[3], rows: [['Sobrevida mediana (estudo original)', os], ['1ª linha sugerida (EAU)', tx]], copy: 'IMDC ' + t + ' fator(es): ' + b[2].toLowerCase() + '.' };
+    },
+    note: 'A sobrevida mediana vem da era dos antiangiogênicos (Heng 2009); com imunoterapia os números são maiores. Nefrectomia citorredutora imediata é cada vez menos indicada, sobretudo no risco ruim.',
+    src: [['Heng DY et al. J Clin Oncol 2009;27:5794'], ['EAU Guidelines: Renal cell carcinoma (terapia sistêmica)', URO.rcc]]
+  });
+
+  S.push({
+    id: 'cueto', area: 'onco', sub: 'Bexiga', name: 'CUETO (pacientes com BCG)', short: 'Risco de recorrência (0–16) e progressão (0–14) do NMIBC tratado com BCG',
+    tags: 'cueto bcg bexiga nmibc recorrencia progressao fernandez gomez',
+    fields: [
+      q('sx', 'Sexo', [['Masculino', 'm'], ['Feminino', 'f']]),
+      q('age', 'Idade', [['< 60 anos', 0], ['60–70 anos', 1], ['> 70 anos', 2]]),
+      q('rec', 'Tumor recidivado?', [['Não (primário)', 0], ['Sim', 1]]),
+      q('n', 'Número de tumores', [['≤ 3', 0], ['> 3', 1]]),
+      q('t', 'Estádio', [['Ta', 0], ['T1', 1]]),
+      q('cis', 'CIS associado', [['Não', 0], ['Sim', 1]]),
+      q('g', 'Grau (OMS 1973)', [['G1', 1], ['G2', 2], ['G3', 3]])
+    ],
+    calc(v) {
+      const ids = ['sx', 'age', 'rec', 'n', 't', 'cis', 'g']; if (miss(v, ids)) return need(v, ids);
+      const rec = (v.sx === 'f' ? 3 : 0) + [0, 1, 2][v.age] + (+v.rec ? 4 : 0) + (+v.n ? 2 : 0) + (+v.cis ? 2 : 0) + [0, 1, 3][v.g - 1];
+      const pro = (+v.age === 2 ? 2 : 0) + (+v.rec ? 2 : 0) + (+v.n ? 1 : 0) + (+v.t ? 2 : 0) + (+v.cis ? 1 : 0) + [0, 2, 6][v.g - 1];
+      const gi = x => x <= 4 ? 0 : x <= 6 ? 1 : x <= 9 ? 2 : 3;
+      const R = [['8,2%', '21%'], ['12%', '36%'], ['25%', '46%'], ['42%', '68%']][gi(rec)];
+      const P = [['1,2%', '3,8%'], ['3,0%', '12%'], ['5,6%', '21%'], ['14%', '34%']][gi(pro)];
+      const lv = [0, 1, 3, 4][gi(pro)];
+      return { score: rec + ' | ' + pro, unit: 'rec. | prog.', label: 'Progressão: grupo ' + ['0–4', '5–6', '7–9', '10–14'][gi(pro)], lvl: lv, rows: [['Recorrência (escore ' + rec + '/16)', '1 ano ≈ ' + R[0] + ' · 5 anos ≈ ' + R[1]], ['Progressão (escore ' + pro + '/14)', '1 ano ≈ ' + P[0] + ' · 5 anos ≈ ' + P[1]]], copy: 'CUETO: recorrência ' + rec + ' (5a ≈ ' + R[1] + '), progressão ' + pro + ' (5a ≈ ' + P[1] + ').' };
+    },
+    note: 'Desenvolvido em pacientes que receberam BCG (12 instilações em 5–6 meses), por isso estima riscos menores que o EORTC. Pegadinha: o sexo feminino pesa só na recorrência, e o estádio T só na progressão.',
+    src: [['Fernández-Gómez J et al. J Urol 2009;182:2195', 'https://doi.org/10.1016/j.juro.2009.07.016'], ['EAU Guidelines: Non-muscle-invasive bladder cancer', URO.nmibc]]
+  });
+
+  Object.assign(GUIDE0, {
+    diario: [['Quando usar', 'Toda queixa de noctúria, frequência ou poliúria, e antes de tratar LUTS com predomínio de armazenamento. A EAU recomenda diário de pelo menos 3 dias.'], ['Como aplicar', 'O paciente anota hora e volume de cada micção (copo medidor), hora de deitar e de acordar, por 3 dias. Volume noturno = micções após deitar + a primeira ao acordar. Preencha aqui as médias.'], ['Como interpretar', 'Poliúria global: > 40 mL/kg/24 h. Poliúria noturna: NPi > 20% (jovem) ou > 33% (> 65 anos). NBCi > 0: capacidade vesical noturna reduzida. Pode haver mais de uma causa.']],
+    epic26: [['Quando usar', 'Antes e depois de prostatectomia, radioterapia ou hormonioterapia, para medir função urinária, intestinal, sexual e hormonal.'], ['Como aplicar', 'Autoaplicado, sobre as últimas 4 semanas. Cada resposta vale de 0 a 100 e o domínio é a média dos seus itens. A pergunta 5 (problema urinário geral) não entra nos domínios.'], ['Como interpretar', 'Maior escore = melhor função. Compare com o basal pré-tratamento usando as diferenças mínimas importantes.']],
+    imdc: [['Quando usar', 'Carcinoma de células renais metastático, no início da 1ª linha de terapia sistêmica (e para indicar ou não nefrectomia citorredutora).'], ['Como aplicar', 'Marque cada um dos 6 fatores presentes, com exames de antes do tratamento.'], ['Como interpretar', '0 favorável, 1–2 intermediário, ≥ 3 ruim. Orienta a escolha entre as combinações com imunoterapia.']],
+    cueto: [['Quando usar', 'NMIBC que vai receber ou recebeu BCG, para estimar recorrência e progressão.'], ['Como aplicar', 'Dados do tumor ressecado e do paciente; grau pela OMS 1973.'], ['Como interpretar', 'Escores mais altos = maior risco. Use junto com os grupos de risco da EAU.']]
+  });
+
+  S.push({
+    id: 'adam', area: 'andro', name: 'ADAM (deficiência androgênica)', short: 'Androgen Deficiency in the Aging Male: triagem de hipogonadismo de início tardio (10 perguntas sim/não)',
+    tags: 'adam androgen deficiency aging male hipogonadismo testosterona dae deficiencia androgenica do envelhecimento masculino',
+    intro: 'Marque cada pergunta respondida com “sim”.',
+    fields: [
+      c('a1', '1. Tem diminuição do desejo sexual (libido)?'), c('a2', '2. Tem falta de energia?'), c('a3', '3. Tem diminuição da força e/ou da resistência física?'),
+      c('a4', '4. Perdeu altura?'), c('a5', '5. Notou diminuição do “prazer de viver”?'), c('a6', '6. Anda triste e/ou mal-humorado?'),
+      c('a7', '7. Suas ereções estão menos fortes?'), c('a8', '8. Notou piora recente da capacidade de praticar esportes?'),
+      c('a9', '9. Sente sono depois do jantar?'), c('a10', '10. Notou piora recente no desempenho no trabalho?')
+    ],
+    calc(v) {
+      const ks = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10'], t = ks.filter(k => v[k]).length;
+      const others = ks.filter(k => k !== 'a1' && k !== 'a7' && v[k]).length;
+      const pos = v.a1 || v.a7 || others >= 3;
+      const why = pos ? (v.a1 || v.a7 ? 'Sim na pergunta ' + [v.a1 && '1 (libido)', v.a7 && '7 (ereção)'].filter(Boolean).join(' e ') : others + ' respostas sim entre as demais') : 'Nenhum critério de positividade';
+      return { score: t, of: 10, unit: 'sim', label: pos ? 'Triagem positiva: dosar testosterona' : 'Triagem negativa', lvl: pos ? 2 : 0, rows: [['Critério', why], ['Próximo passo', pos ? 'Testosterona total matinal (7–11 h), em jejum, repetida em 2 ocasiões; LH se baixa. Hipogonadismo provável com testosterona total < 12 nmol/L (≈ 350 ng/dL) e sintomas.' : 'Se houver sintomas específicos (libido, ereção), dose testosterona mesmo assim.']], copy: 'ADAM ' + (pos ? 'positivo' : 'negativo') + ' (' + t + '/10 respostas sim).' };
+    },
+    note: 'Questionário sensível (≈ 88%), mas pouco específico (≈ 60%): não faz diagnóstico. O diagnóstico de hipogonadismo exige sintomas mais testosterona baixa confirmada. Pegadinha: as perguntas 1 e 7 sozinhas já tornam o teste positivo.',
+    src: [['Morley JE et al. Metabolism 2000;49:1239 (ADAM)'], ['EAU Guidelines: Sexual and reproductive health (hipogonadismo masculino)', URO.sex], ['AUA Guideline: Testosterone deficiency (2018, emenda 2024)', URO.aua]]
+  });
+  GUIDE0.adam = [['Quando usar', 'Homem acima de 40 anos com queixas de libido, ereção, energia, humor ou desempenho físico, para decidir quem deve dosar testosterona.'], ['Como aplicar', 'Autoaplicado: 10 perguntas de resposta sim ou não sobre o estado atual.'], ['Como interpretar', 'Positivo se “sim” na pergunta 1 (libido) ou 7 (ereção), ou em 3 ou mais das outras. Positivo não é diagnóstico: confirme com testosterona total matinal em duas ocasiões.']];
+
   /* ---------- Guia "como e quando usar" (aparece antes de cada escore) ---------- */
   const GUIDE = {
     ipss: [['Quando usar', 'Avaliação inicial de todo homem com LUTS e no seguimento de tratamento clínico ou cirúrgico da HPB.'], ['Como aplicar', 'Autoaplicado ou lido ao paciente, referente ao último mês. Os 7 itens somam de 0 a 35; a pergunta de qualidade de vida é registrada à parte e não entra na soma.'], ['Como interpretar', 'Leve (0–7) costuma ir para observação vigilante; moderado e grave orientam tratamento. Queda de 3 pontos ou mais já é melhora percebida pelo paciente.']],
@@ -987,9 +1142,10 @@
     charlson: [['Quando usar', 'Avaliação pré-operatória e estimativa de expectativa de vida antes de tratamentos curativos (ex.: câncer de próstata em idosos).'], ['Como aplicar', 'Marque as comorbidades documentadas e a faixa etária.'], ['Como interpretar', 'Quanto maior o índice, menor a sobrevida em 10 anos e menor o benefício de tratamentos com ganho tardio.']],
     funcaorenal: [['Quando usar', 'Antes de exames com contraste, de quimioterapia (cisplatina) e de cirurgia renal; ajuste de dose de antibióticos; seguimento após nefrectomia.'], ['Como aplicar', 'Sexo, idade e creatinina estável. Peso para Cockcroft-Gault; altura para crianças (Schwartz); albuminúria se disponível.'], ['Como interpretar', 'Estágio KDIGO pela TFG (G1–G5) e pela albuminúria (A1–A3). Alertas práticos aparecem abaixo do resultado.']]
   };
+  Object.assign(GUIDE, GUIDE0);
   for (const s of S) s.guide = GUIDE[s.id];
 
   G.URO_AREAS = AREAS;
   G.URO_SCORES = S;
-  G.URO_UPDATED = '20/12/2026 (v3)';
+  G.URO_UPDATED = '24/12/2026 (v4)';
 })(typeof window !== 'undefined' ? window : globalThis);

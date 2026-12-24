@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escores em Urologia</title>
-<meta name="claude:search" content="Aplicativo de bolso com calculadoras de escores e classificações de urologia, organizado por áreas com faixas coloridas e barra de busca. O usuário marca os critérios e vê na hora a pontuação, a classificação com cor de risco e as fontes (EAU, AUA). Cada escore traz um resumo de como e quando usar. Inclui IPSS, cough test, standing cough test (MSIGS), função renal, IIEF, PI-RADS, Bosniak, R.E.N.A.L., EORTC, S.T.O.N.E., AAST, Clavien-Dindo, Charlson e outros, com figuras para critérios visuais. Lembra uma calculadora médica tipo MDCalc.">
+<meta name="claude:search" content="Aplicativo de bolso com calculadoras de escores e classificações de urologia, organizado por áreas com faixas coloridas e barra de busca. O usuário marca os critérios e vê na hora a pontuação, a classificação com cor de risco e as fontes (EAU, AUA). Cada escore traz um resumo de como e quando usar, e há um atlas de cistoscopia e ultrassom com esquemas e modelos de laudo. Inclui IPSS, cough test, standing cough test (MSIGS), função renal, IIEF, PI-RADS, Bosniak, R.E.N.A.L., EORTC, S.T.O.N.E., AAST, Clavien-Dindo, Charlson, ADAM, IMDC, CUETO, EPIC-26, diário miccional e outros, com figuras para critérios visuais. Lembra uma calculadora médica tipo MDCalc.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -122,6 +122,14 @@ figure svg .sv-s{fill:currentColor}
 .mini{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:12px max(16px,4vw) calc(12px + env(safe-area-inset-bottom,0px));background:var(--accbg);color:#fff;font-weight:600;z-index:5}
 .mini b{font-size:22px}.mini span{flex:1;font-size:15px}.mini button{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid currentColor;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
 .mini.ok{background:var(--l0)}.mini.mild{background:var(--l1);color:#14202b}.mini.mod{background:var(--l2);color:#14202b}.mini.high{background:var(--l3)}.mini.crit{background:var(--l4)}
+.areas .atl{background:#ffffff;color:#1d3a5f;border:2px solid #ffcc4d}
+.ac{flex-direction:row;gap:12px;align-items:center}.ac .th{flex:none;width:76px;height:70px;border-radius:8px;overflow:hidden;display:block}.ac .th svg{width:100%;height:100%;display:block}.ac .th text{display:none}
+.ac>span:last-child{display:flex;flex-direction:column;gap:2px}
+figure.big svg{max-height:360px}figure img{width:100%;border-radius:8px;display:block}
+.at{margin:0;display:grid;gap:14px}.at dt{font-weight:800}.at dd{margin:2px 0 0}
+.lau{margin-top:16px;background:var(--card);border-radius:12px;padding:12px 14px}.lau p{margin:6px 0 10px}
+.sb{display:flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--card);font-weight:600;text-decoration:none}
+.res.neu{border-color:var(--acc)}
 [hidden]{display:none!important}
 @media(max-width:600px){.bt{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -137,6 +145,7 @@ figure svg .sv-s{fill:currentColor}
       <input id="q" type="search" placeholder="Buscar: IPSS, Bosniak, Fournier, trauma renal…" aria-label="Buscar escore" autocomplete="off">
     </div>
     <nav class="areas" aria-label="Áreas">
+      <a href="#atlas" class="atl">Atlas de imagens</a>
       <a href="#" data-a="hpb" style="background:#cce3fd">HPB e LUTS</a>
       <a href="#" data-a="urogin" style="background:#fbd6e5">Uroginecologia</a>
       <a href="#" data-a="andro" style="background:#bfeee5">Andrologia</a>
@@ -152,10 +161,11 @@ figure svg .sv-s{fill:currentColor}
 </div>
 <main id="view" hidden></main>
 <script src="scores.js"></script>
+<script src="atlas.js"></script>
 <script src="app.js"></script>
 <script>
 if ('serviceWorker' in navigator && !/claude|anthropic|usercontent/.test(location.hostname)) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { } }
-document.querySelectorAll('.areas a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById('area-' + a.dataset.a)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
+document.querySelectorAll('.areas a[data-a]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById('area-' + a.dataset.a)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
 </script>
 </body>
 </html>
