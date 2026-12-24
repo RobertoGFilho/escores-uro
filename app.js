@@ -212,13 +212,15 @@
   const AT = window.URO_ATLAS || [];
   const DOC = 'https://claude.ai/artifact/DkYiC9dJa8DfHwSMgoKDu1';
   const TIPOS = [['cisto', 'CISTOSCOPIA', '#e4deff'], ['us', 'ULTRASSONOGRAFIA', '#cce3fd']];
+  const VID = 'https://youtube.com/playlist?list=PLI-D9J9rHqXnANVkkZv5rgWtPm-brSxqq';
+  const VID_HTML = `<p class="vid">Para ver em vídeo: <a href="${VID}" target="_blank" rel="noopener">Atlas de fibroscopie, Urologie Lyon Sud (YouTube) ↗</a></p>`;
   const acard = x => `<a class="sc ac" href="#atlas-${x.id}"><span class="th">${x.foto ? `<img src="${esc(x.foto.src)}" alt="" loading="lazy">` : x.svg}</span><span><span class="nm">${esc(x.name)}</span><span class="ds">${esc((x.tipo === 'us' ? 'Ultrassom · ' : 'Cistoscopia · ') + x.area)}</span></span></a>`;
   function atlasList() {
     cur = null; document.title = 'Atlas · Escores em Urologia';
     $('#view').innerHTML = `<div class="vw" style="padding-bottom:12px"><div class="top"><a href="#" class="bk" id="back">← Escores</a></div>
       <h1>Atlas de cistoscopia e ultrassom</h1><p class="lead">Piloto com ${AT.length} achados. Cada um traz esquema, como reconhecer, diferenciais, conduta e frase pronta para o laudo. Os achados de ultrassom têm foto real do Radiopaedia, com crédito ao autor; os de cistoscopia, por enquanto, só esquema.</p>
       <div class="acts"><a class="ab" href="#laudo">Montar laudo</a><a class="ab" href="#estudo">Modo estudo</a></div></div>
-      ${TIPOS.map(([t, nm, c]) => `<section class="ar"><h2 class="bd" style="background:${c}">${nm}</h2><div class="grid">${AT.filter(x => x.tipo === t).map(acard).join('')}</div></section>`).join('')}`;
+      ${TIPOS.map(([t, nm, c]) => `<section class="ar"><h2 class="bd" style="background:${c}">${nm}</h2>${t === 'cisto' ? VID_HTML : ''}<div class="grid">${AT.filter(x => x.tipo === t).map(acard).join('')}</div></section>`).join('')}`;
     $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
   }
   /* ---------- laudo com campos ---------- */
@@ -295,7 +297,7 @@
         <div><dt>Diagnóstico diferencial</dt><dd>${esc(x.dif)}</dd></div>
         <div><dt>Conduta</dt><dd>${esc(x.cond)}</dd></div></dl>
         <div class="lau"><b>Modelo de laudo</b><p class="hn">Preencha os campos; desmarque o que não se aplica.</p><ul id="laudo">${liHTML(x.laudo, x.id)}</ul><button type="button" class="cp" id="copyl">Copiar laudo</button> <a class="sb2" href="#laudo-${x.id}">Juntar com outros achados</a></div>
-        <div class="src"><b>Referências</b><ul>${x.src.map(r => `<li>${r[1] ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>` : esc(r[0])}</li>`).join('')}</ul></div>
+        <div class="src"><b>Referências</b><ul>${(x.tipo === 'cisto' ? [...x.src, ['Vídeos: Atlas de fibroscopie, Urologie Lyon Sud (YouTube)', VID]] : x.src).map(r => `<li>${r[1] ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>` : esc(r[0])}</li>`).join('')}</ul></div>
       </aside></div></div>`;
     $('#home').hidden = true; $('#view').hidden = false; scrollTo(0, 0);
     $('#copyl').onclick = e => copyBtn(e.target, liText($('#laudo')).join('\n'), 'Copiar laudo');
